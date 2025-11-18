@@ -1,0 +1,2472 @@
+{
+    "Steel": {
+        "Pipe": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Pipe No",
+                "type": "Text"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "ASL no",
+                "type": "Text"
+            },
+            {
+                "key": "Type of Coating",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "3lp",
+                        "text": "3lp"
+                    },
+                    {
+                        "key": "Bare Pipe",
+                        "text": "Bare Pipe"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Grade",
+                "type": "Text"
+            },
+            {
+                "key": "Wall Thickness",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "6.4 mm",
+                        "text": "6.4 mm"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Length",
+                "type": "Decimal"
+            },
+            {
+                "key": "Heat No",
+                "type": "Text"
+            },
+            {
+                "key": "Coating No",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "2 inch",
+                        "text": "2 inch"
+                    },
+                    {
+                        "key": "4 inch",
+                        "text": "4 inch"
+                    },
+                    {
+                        "key": "6 inch",
+                        "text": "6 inch"
+                    },
+                    {
+                        "key": "8 inch",
+                        "text": "8 inch"
+                    },
+                    {
+                        "key": "12 inch",
+                        "text": "12 inch"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            }
+        ],
+        "Cap": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "2 inch",
+                        "text": "2 inch"
+                    },
+                    {
+                        "key": "4 inch",
+                        "text": "4 inch"
+                    },
+                    {
+                        "key": "6 inch",
+                        "text": "6 inch"
+                    },
+                    {
+                        "key": "8 inch",
+                        "text": "8 inch"
+                    },
+                    {
+                        "key": "12 inch",
+                        "text": "12 inch"
+                    },
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Other",
+                        "text": "Other"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Material",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Steel",
+                        "text": "Steel"
+                    },
+                    {
+                        "key": "MDPE",
+                        "text": "MDPE"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Cap No",
+                "type": "Text"
+            },
+            {
+                "key": "Connection Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Future Tapping",
+                        "text": "Future Tapping"
+                    },
+                    {
+                        "key": "Deadend",
+                        "text": "Deadend"
+                    }
+                ]
+            },
+            {
+                "key": "Date Manufactured",
+                "type": "Date"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            }
+        ],
+        "Elbow": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "AGRU Kunststofftechnik GmbH",
+                        "text": "AGRU Kunststofftechnik GmbH"
+                    },
+                    {
+                        "key": "Actaris Singapore Pte. Ltd.",
+                        "text": "Actaris Singapore Pte. Ltd."
+                    },
+                    {
+                        "key": "Actaris(Schlumberger/Actaris/Itron)",
+                        "text": "Actaris(Schlumberger/Actaris/Itron)"
+                    },
+                    {
+                        "key": "Audco India Ltd.",
+                        "text": "Audco India Ltd."
+                    },
+                    {
+                        "key": "B.D.K Engineering Industries Ltd.",
+                        "text": "B.D.K Engineering Industries Ltd."
+                    },
+                    {
+                        "key": "Belco Engineers",
+                        "text": "Belco Engineers"
+                    },
+                    {
+                        "key": "Bharat Forge",
+                        "text": "Bharat Forge"
+                    },
+                    {
+                        "key": "Bryan Donkin",
+                        "text": "Bryan Donkin"
+                    },
+                    {
+                        "key": "CORRTECH INTERNATIONAL PVT LTD",
+                        "text": "CORRTECH INTERNATIONAL PVT LTD"
+                    },
+                    {
+                        "key": "CSA Fittings",
+                        "text": "CSA Fittings"
+                    },
+                    {
+                        "key": "Central Stores",
+                        "text": "Central Stores"
+                    },
+                    {
+                        "key": "Control Plus",
+                        "text": "Control Plus"
+                    },
+                    {
+                        "key": "Daniel Measurements & Control (India) Pvt. Ltd.",
+                        "text": "Daniel Measurements & Control (India) Pvt. Ltd."
+                    },
+                    {
+                        "key": "Delta Fluids Products Ltd.",
+                        "text": "Delta Fluids Products Ltd."
+                    },
+                    {
+                        "key": "EPC Industries Ltd.",
+                        "text": "EPC Industries Ltd."
+                    },
+                    {
+                        "key": "Elster Jeavons Ltd.",
+                        "text": "Elster Jeavons Ltd."
+                    },
+                    {
+                        "key": "Elster-Instromet India Pvt. Ltd.",
+                        "text": "Elster-Instromet India Pvt. Ltd."
+                    },
+                    {
+                        "key": "Emerson Process Management",
+                        "text": "Emerson Process Management"
+                    },
+                    {
+                        "key": "Florentini",
+                        "text": "Florentini"
+                    },
+                    {
+                        "key": "Flowbend Engineers (Fitech Industries)",
+                        "text": "Flowbend Engineers (Fitech Industries)"
+                    },
+                    {
+                        "key": "Flowchem Industries",
+                        "text": "Flowchem Industries"
+                    },
+                    {
+                        "key": "Francel",
+                        "text": "Francel"
+                    },
+                    {
+                        "key": "Fusion Provida",
+                        "text": "Fusion Provida"
+                    },
+                    {
+                        "key": "Georg Fischer",
+                        "text": "Georg Fischer"
+                    },
+                    {
+                        "key": "Glynwed Pipe Systems (India) Ltd.",
+                        "text": "Glynwed Pipe Systems (India) Ltd."
+                    },
+                    {
+                        "key": "Gorter",
+                        "text": "Gorter"
+                    },
+                    {
+                        "key": "Gorter Controls BV",
+                        "text": "Gorter Controls BV"
+                    },
+                    {
+                        "key": "Greenglobe",
+                        "text": "Greenglobe"
+                    },
+                    {
+                        "key": "Hawa Valves",
+                        "text": "Hawa Valves"
+                    },
+                    {
+                        "key": "International Gas Apparatus (IGA)",
+                        "text": "International Gas Apparatus (IGA)"
+                    },
+                    {
+                        "key": "Itron",
+                        "text": "Itron"
+                    },
+                    {
+                        "key": "Jain Irrigation Systems Ltd.",
+                        "text": "Jain Irrigation Systems Ltd."
+                    },
+                    {
+                        "key": "Jeavons",
+                        "text": "Jeavons"
+                    },
+                    {
+                        "key": "Kimplas Piping",
+                        "text": "Kimplas Piping"
+                    },
+                    {
+                        "key": "Kirti Industries Ltd.",
+                        "text": "Kirti Industries Ltd."
+                    },
+                    {
+                        "key": "Lloyds steel Industries",
+                        "text": "Lloyds steel Industries"
+                    },
+                    {
+                        "key": "Logicon",
+                        "text": "Logicon"
+                    },
+                    {
+                        "key": "M. Dhara & Brothers",
+                        "text": "M. Dhara & Brothers"
+                    },
+                    {
+                        "key": "M.P. Engineering",
+                        "text": "M.P. Engineering"
+                    },
+                    {
+                        "key": "Maharashtra Seamless Limited",
+                        "text": "Maharashtra Seamless Limited"
+                    },
+                    {
+                        "key": "Max CNG Services",
+                        "text": "Max CNG Services"
+                    },
+                    {
+                        "key": "Mesura",
+                        "text": "Mesura"
+                    },
+                    {
+                        "key": "Microfinish/Automech",
+                        "text": "Microfinish/Automech"
+                    },
+                    {
+                        "key": "Modern Stores & Engineering Concern",
+                        "text": "Modern Stores & Engineering Concern"
+                    },
+                    {
+                        "key": "National Organic Chemical Industries Ltd. (NOCIL)",
+                        "text": "National Organic Chemical Industries Ltd. (NOCIL)"
+                    },
+                    {
+                        "key": "Nirmal Industrial Control",
+                        "text": "Nirmal Industrial Control"
+                    },
+                    {
+                        "key": "Nordstrom Valves Inc.",
+                        "text": "Nordstrom Valves Inc."
+                    },
+                    {
+                        "key": "Nuova Giungas SRL",
+                        "text": "Nuova Giungas SRL"
+                    },
+                    {
+                        "key": "Ori-Plast Industries",
+                        "text": "Ori-Plast Industries"
+                    },
+                    {
+                        "key": "Oswal",
+                        "text": "Oswal"
+                    },
+                    {
+                        "key": "PSL Ltd.",
+                        "text": "PSL Ltd."
+                    },
+                    {
+                        "key": "Pennwalt Agru Plastics Ltd.",
+                        "text": "Pennwalt Agru Plastics Ltd."
+                    },
+                    {
+                        "key": "Pietro Fiorrentini",
+                        "text": "Pietro Fiorrentini"
+                    },
+                    {
+                        "key": "Pioneer Polyfeb Ltd.",
+                        "text": "Pioneer Polyfeb Ltd."
+                    },
+                    {
+                        "key": "Polytec",
+                        "text": "Polytec"
+                    },
+                    {
+                        "key": "RMG Autometers Gas Technologies Ltd.",
+                        "text": "RMG Autometers Gas Technologies Ltd."
+                    },
+                    {
+                        "key": "SKN",
+                        "text": "SKN"
+                    },
+                    {
+                        "key": "Schlumberger",
+                        "text": "Schlumberger"
+                    },
+                    {
+                        "key": "Siddharth & Gautam",
+                        "text": "Siddharth & Gautam"
+                    },
+                    {
+                        "key": "Sperryn",
+                        "text": "Sperryn"
+                    },
+                    {
+                        "key": "Surya Roshni Ltd.",
+                        "text": "Surya Roshni Ltd."
+                    },
+                    {
+                        "key": "Swastik Lloyds Engg. Pvt. Ltd.",
+                        "text": "Swastik Lloyds Engg. Pvt. Ltd."
+                    },
+                    {
+                        "key": "TaeWon Industries Technology Inc.",
+                        "text": "TaeWon Industries Technology Inc."
+                    },
+                    {
+                        "key": "Tartarini",
+                        "text": "Tartarini"
+                    },
+                    {
+                        "key": "Teekay Tubes",
+                        "text": "Teekay Tubes"
+                    },
+                    {
+                        "key": "Tube Products Inc.",
+                        "text": "Tube Products Inc."
+                    },
+                    {
+                        "key": "Uponor",
+                        "text": "Uponor"
+                    },
+                    {
+                        "key": "Vanaz",
+                        "text": "Vanaz"
+                    },
+                    {
+                        "key": "Vijetech Engineers (earlier JRD Engineers)",
+                        "text": "Vijetech Engineers (earlier JRD Engineers)"
+                    },
+                    {
+                        "key": "Virgo Engineers",
+                        "text": "Virgo Engineers"
+                    },
+                    {
+                        "key": "Welspun Gujarat Stahl Rohren Limited",
+                        "text": "Welspun Gujarat Stahl Rohren Limited"
+                    },
+                    {
+                        "key": "Zunt Italiana",
+                        "text": "Zunt Italiana"
+                    },
+                    {
+                        "key": "SML",
+                        "text": "SML"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "System Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Feeder",
+                        "text": "Feeder"
+                    },
+                    {
+                        "key": "Distribution",
+                        "text": "Distribution"
+                    },
+                    {
+                        "key": "Sub Transmission",
+                        "text": "Sub Transmission"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Material",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Steel",
+                        "text": "Steel"
+                    },
+                    {
+                        "key": "MDPE",
+                        "text": "MDPE"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Elbow No",
+                "type": "Text"
+            },
+            {
+                "key": "Connection Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Welded",
+                        "text": "Welded"
+                    },
+                    {
+                        "key": "Electro Fusion",
+                        "text": "Electro Fusion"
+                    }
+                ]
+            },
+            {
+                "key": "Date Manufactured",
+                "type": "Date"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Length (m)",
+                "type": "Decimal"
+            },
+            {
+                "key": "Heat No",
+                "type": "Text"
+            },
+            {
+                "key": "Coating Number",
+                "type": "Text"
+            }
+        ],
+        "Bend": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Wall Thickness (mm)",
+                "type": "Number"
+            },
+            {
+                "key": "Diameter",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "2 inch",
+                        "text": "2 inch"
+                    },
+                    {
+                        "key": "4 inch",
+                        "text": "4 inch"
+                    },
+                    {
+                        "key": "6 inch",
+                        "text": "6 inch"
+                    },
+                    {
+                        "key": "8 inch",
+                        "text": "8 inch"
+                    },
+                    {
+                        "key": "12 inch",
+                        "text": "12 inch"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Length (m)",
+                "type": "Decimal"
+            },
+            {
+                "key": "Coating Number",
+                "type": "Text"
+            },
+            {
+                "key": "Heat No",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Angle",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "PE Elbow 32 mm 90 Deg",
+                        "text": "PE Elbow 32 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 30 Deg",
+                        "text": "PE Elbow 63 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 45 Deg",
+                        "text": "PE Elbow 63 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 90 Deg",
+                        "text": "PE Elbow 63 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 30 Deg",
+                        "text": "PE Elbow 90 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 45 Deg",
+                        "text": "PE Elbow 90 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 90 Deg",
+                        "text": "PE Elbow 90 mm 90 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 11 Deg",
+                        "text": "Steel Elbow 11 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 15 Deg",
+                        "text": "Steel Elbow 15 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 22.5 Deg",
+                        "text": "Steel Elbow 22.5 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 30 Deg",
+                        "text": "Steel Elbow 30 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 45 Deg",
+                        "text": "Steel Elbow 45 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 60 Deg",
+                        "text": "Steel Elbow 60 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 90 Deg",
+                        "text": "Steel Elbow 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 30 Deg",
+                        "text": "PE Elbow 125 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 45 Deg",
+                        "text": "PE Elbow 125 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 90 Deg",
+                        "text": "PE Elbow 125 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 180 mm 45 Deg",
+                        "text": "PE Elbow 180 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 180 mm 90 Deg",
+                        "text": "PE Elbow 180 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 20 mm 90 Deg",
+                        "text": "PE Elbow 20 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 32 mm 45 Deg",
+                        "text": "PE Elbow 32 mm 45 Deg"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Bend Number",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            }
+        ],
+        "Tee": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No",
+                "type": "Text"
+            },
+            {
+                "key": "Wall Thickness (mm)",
+                "type": "Number"
+            },
+            {
+                "key": "Diameter",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "2 inch",
+                        "text": "2 inch"
+                    },
+                    {
+                        "key": "4 inch",
+                        "text": "4 inch"
+                    },
+                    {
+                        "key": "6 inch",
+                        "text": "6 inch"
+                    },
+                    {
+                        "key": "8 inch",
+                        "text": "8 inch"
+                    },
+                    {
+                        "key": "12 inch",
+                        "text": "12 inch"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Length (m)",
+                "type": "Decimal"
+            },
+            {
+                "key": "Coating Number",
+                "type": "Text"
+            },
+            {
+                "key": "Heat No",
+                "type": "Text"
+            },
+            {
+                "key": "Tee No",
+                "type": "Text"
+            },
+            {
+                "key": "Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Tie In",
+                        "text": "Tie In"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Date Manufactured",
+                "type": "Date"
+            },
+            {
+                "key": "Connection Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Welded",
+                        "text": "Welded"
+                    },
+                    {
+                        "key": "Electro Fusion",
+                        "text": "Electro Fusion"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Material",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Steel",
+                        "text": "Steel"
+                    },
+                    {
+                        "key": "MDPE",
+                        "text": "MDPE"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            }
+        ],
+        "Reducer": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No",
+                "type": "Text"
+            },
+            {
+                "key": "Length (m)",
+                "type": "Decimal"
+            },
+            {
+                "key": "Wall Thickness (mm)",
+                "type": "Number"
+            },
+            {
+                "key": "Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Concentric",
+                        "text": "Concentric"
+                    },
+                    {
+                        "key": "Eccentric",
+                        "text": "Eccentric"
+                    },
+                    {
+                        "key": "Coupling",
+                        "text": "Coupling"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Material",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Steel",
+                        "text": "Steel"
+                    },
+                    {
+                        "key": "MDPE",
+                        "text": "MDPE"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Reducer Number",
+                "type": "Text"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Size",
+                "type": "Number"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            }
+        ],
+        "Valve": [
+            {
+                "key": "_id",
+                "type": "Text"
+            },
+            {
+                "key": "formId",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No",
+                "type": "Text"
+            },
+            {
+                "key": "Length (m)",
+                "type": "Decimal"
+            },
+            {
+                "key": "Wall Thickness (mm)",
+                "type": "Number"
+            },
+            {
+                "key": "Type",
+                "type": "Text",
+                "options": [
+                    {
+                        "key": "Ball",
+                        "text": "Ball"
+                    },
+                    {
+                        "key": "Three way",
+                        "text": "Three way"
+                    },
+                    {
+                        "key": "Four way",
+                        "text": "Four way"
+                    },
+                    {
+                        "key": "Check",
+                        "text": "Check"
+                    },
+                    {
+                        "key": "Gas Operated",
+                        "text": "Gas Operated"
+                    },
+                    {
+                        "key": "Globe",
+                        "text": "Globe"
+                    },
+                    {
+                        "key": "Needle",
+                        "text": "Needle"
+                    },
+                    {
+                        "key": "Gate",
+                        "text": "Gate"
+                    },
+                    {
+                        "key": "Butterfly",
+                        "text": "Butterfly"
+                    },
+                    {
+                        "key": "Curb Stop",
+                        "text": "Curb Stop"
+                    },
+                    {
+                        "key": "Poly",
+                        "text": "Poly"
+                    },
+                    {
+                        "key": "Stop Cock",
+                        "text": "Stop Cock"
+                    },
+                    {
+                        "key": "Reducing Port Valve",
+                        "text": "Reducing Port Valve"
+                    },
+                    {
+                        "key": "Plug",
+                        "text": "Plug"
+                    },
+                    {
+                        "key": "Round Port Valve",
+                        "text": "Round Port Valve"
+                    },
+                    {
+                        "key": "Plug",
+                        "text": "Plug"
+                    },
+                    {
+                        "key": "Round Port Plug",
+                        "text": "Round Port Plug"
+                    },
+                    {
+                        "key": "Control Tee",
+                        "text": "Control Tee"
+                    },
+                    {
+                        "key": "Curb Valve Tee",
+                        "text": "Curb Valve Tee"
+                    },
+                    {
+                        "key": "Wafer",
+                        "text": "Wafer"
+                    },
+                    {
+                        "key": "SCADA",
+                        "text": "SCADA"
+                    }
+                ]
+            },
+            {
+                "key": "Pressure",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "HP",
+                        "text": "HP"
+                    },
+                    {
+                        "key": "LP",
+                        "text": "LP"
+                    },
+                    {
+                        "key": "MP",
+                        "text": "MP"
+                    },
+                    {
+                        "key": "Transmission",
+                        "text": "Transmission"
+                    }
+                ]
+            },
+            {
+                "key": "Material",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Steel",
+                        "text": "Steel"
+                    }
+                ]
+            },
+            {
+                "key": "ID",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "AGRU Kunststofftechnik GmbH",
+                        "text": "AGRU Kunststofftechnik GmbH"
+                    },
+                    {
+                        "key": "Actaris Singapore Pte. Ltd.",
+                        "text": "Actaris Singapore Pte. Ltd."
+                    },
+                    {
+                        "key": "Actaris(Schlumberger/Actaris/Itron)",
+                        "text": "Actaris(Schlumberger/Actaris/Itron)"
+                    },
+                    {
+                        "key": "Audco India Ltd.",
+                        "text": "Audco India Ltd."
+                    },
+                    {
+                        "key": "B.D.K Engineering Industries Ltd.",
+                        "text": "B.D.K Engineering Industries Ltd."
+                    },
+                    {
+                        "key": "Belco Engineers",
+                        "text": "Belco Engineers"
+                    },
+                    {
+                        "key": "Bharat Forge",
+                        "text": "Bharat Forge"
+                    },
+                    {
+                        "key": "Bryan Donkin",
+                        "text": "Bryan Donkin"
+                    },
+                    {
+                        "key": "CORRTECH INTERNATIONAL PVT LTD",
+                        "text": "CORRTECH INTERNATIONAL PVT LTD"
+                    },
+                    {
+                        "key": "CSA Fittings",
+                        "text": "CSA Fittings"
+                    },
+                    {
+                        "key": "Central Stores",
+                        "text": "Central Stores"
+                    },
+                    {
+                        "key": "Control Plus",
+                        "text": "Control Plus"
+                    },
+                    {
+                        "key": "Daniel Measurements & Control (India) Pvt. Ltd.",
+                        "text": "Daniel Measurements & Control (India) Pvt. Ltd."
+                    },
+                    {
+                        "key": "Delta Fluids Products Ltd.",
+                        "text": "Delta Fluids Products Ltd."
+                    },
+                    {
+                        "key": "EPC Industries Ltd.",
+                        "text": "EPC Industries Ltd."
+                    },
+                    {
+                        "key": "Elster Jeavons Ltd.",
+                        "text": "Elster Jeavons Ltd."
+                    },
+                    {
+                        "key": "Elster-Instromet India Pvt. Ltd.",
+                        "text": "Elster-Instromet India Pvt. Ltd."
+                    },
+                    {
+                        "key": "Emerson Process Management",
+                        "text": "Emerson Process Management"
+                    },
+                    {
+                        "key": "Florentini",
+                        "text": "Florentini"
+                    },
+                    {
+                        "key": "Flowbend Engineers (Fitech Industries)",
+                        "text": "Flowbend Engineers (Fitech Industries)"
+                    },
+                    {
+                        "key": "Flowchem Industries",
+                        "text": "Flowchem Industries"
+                    },
+                    {
+                        "key": "Francel",
+                        "text": "Francel"
+                    },
+                    {
+                        "key": "Fusion Provida",
+                        "text": "Fusion Provida"
+                    },
+                    {
+                        "key": "Georg Fischer",
+                        "text": "Georg Fischer"
+                    },
+                    {
+                        "key": "Glynwed Pipe Systems (India) Ltd.",
+                        "text": "Glynwed Pipe Systems (India) Ltd."
+                    },
+                    {
+                        "key": "Gorter",
+                        "text": "Gorter"
+                    },
+                    {
+                        "key": "Gorter Controls BV",
+                        "text": "Gorter Controls BV"
+                    },
+                    {
+                        "key": "Greenglobe",
+                        "text": "Greenglobe"
+                    },
+                    {
+                        "key": "Hawa Valves",
+                        "text": "Hawa Valves"
+                    },
+                    {
+                        "key": "International Gas Apparatus (IGA)",
+                        "text": "International Gas Apparatus (IGA)"
+                    },
+                    {
+                        "key": "Itron",
+                        "text": "Itron"
+                    },
+                    {
+                        "key": "Jain Irrigation Systems Ltd.",
+                        "text": "Jain Irrigation Systems Ltd."
+                    },
+                    {
+                        "key": "Jeavons",
+                        "text": "Jeavons"
+                    },
+                    {
+                        "key": "Kimplas Piping",
+                        "text": "Kimplas Piping"
+                    },
+                    {
+                        "key": "Kirti Industries Ltd.",
+                        "text": "Kirti Industries Ltd."
+                    },
+                    {
+                        "key": "Lloyds steel Industries",
+                        "text": "Lloyds steel Industries"
+                    },
+                    {
+                        "key": "Logicon",
+                        "text": "Logicon"
+                    },
+                    {
+                        "key": "M. Dhara & Brothers",
+                        "text": "M. Dhara & Brothers"
+                    },
+                    {
+                        "key": "M.P. Engineering",
+                        "text": "M.P. Engineering"
+                    },
+                    {
+                        "key": "Maharashtra Seamless Limited",
+                        "text": "Maharashtra Seamless Limited"
+                    },
+                    {
+                        "key": "Max CNG Services",
+                        "text": "Max CNG Services"
+                    },
+                    {
+                        "key": "Mesura",
+                        "text": "Mesura"
+                    },
+                    {
+                        "key": "Microfinish/Automech",
+                        "text": "Microfinish/Automech"
+                    },
+                    {
+                        "key": "Modern Stores & Engineering Concern",
+                        "text": "Modern Stores & Engineering Concern"
+                    },
+                    {
+                        "key": "National Organic Chemical Industries Ltd. (NOCIL)",
+                        "text": "National Organic Chemical Industries Ltd. (NOCIL)"
+                    },
+                    {
+                        "key": "Nirmal Industrial Control",
+                        "text": "Nirmal Industrial Control"
+                    },
+                    {
+                        "key": "Nordstrom Valves Inc.",
+                        "text": "Nordstrom Valves Inc."
+                    },
+                    {
+                        "key": "Nuova Giungas SRL",
+                        "text": "Nuova Giungas SRL"
+                    },
+                    {
+                        "key": "Ori-Plast Industries",
+                        "text": "Ori-Plast Industries"
+                    },
+                    {
+                        "key": "Oswal",
+                        "text": "Oswal"
+                    },
+                    {
+                        "key": "PSL Ltd.",
+                        "text": "PSL Ltd."
+                    },
+                    {
+                        "key": "Pennwalt Agru Plastics Ltd.",
+                        "text": "Pennwalt Agru Plastics Ltd."
+                    },
+                    {
+                        "key": "Pietro Fiorrentini",
+                        "text": "Pietro Fiorrentini"
+                    },
+                    {
+                        "key": "Pioneer Polyfeb Ltd.",
+                        "text": "Pioneer Polyfeb Ltd."
+                    },
+                    {
+                        "key": "Polytec",
+                        "text": "Polytec"
+                    },
+                    {
+                        "key": "RMG Autometers Gas Technologies Ltd.",
+                        "text": "RMG Autometers Gas Technologies Ltd."
+                    },
+                    {
+                        "key": "SKN",
+                        "text": "SKN"
+                    },
+                    {
+                        "key": "Schlumberger",
+                        "text": "Schlumberger"
+                    },
+                    {
+                        "key": "Siddharth & Gautam",
+                        "text": "Siddharth & Gautam"
+                    },
+                    {
+                        "key": "Sperryn",
+                        "text": "Sperryn"
+                    },
+                    {
+                        "key": "Surya Roshni Ltd.",
+                        "text": "Surya Roshni Ltd."
+                    },
+                    {
+                        "key": "Swastik Lloyds Engg. Pvt. Ltd.",
+                        "text": "Swastik Lloyds Engg. Pvt. Ltd."
+                    },
+                    {
+                        "key": "TaeWon Industries Technology Inc.",
+                        "text": "TaeWon Industries Technology Inc."
+                    },
+                    {
+                        "key": "Tartarini",
+                        "text": "Tartarini"
+                    },
+                    {
+                        "key": "Teekay Tubes",
+                        "text": "Teekay Tubes"
+                    },
+                    {
+                        "key": "Tube Products Inc.",
+                        "text": "Tube Products Inc."
+                    },
+                    {
+                        "key": "Uponor",
+                        "text": "Uponor"
+                    },
+                    {
+                        "key": "Vanaz",
+                        "text": "Vanaz"
+                    },
+                    {
+                        "key": "Vijetech Engineers (earlier JRD Engineers)",
+                        "text": "Vijetech Engineers (earlier JRD Engineers)"
+                    },
+                    {
+                        "key": "Virgo Engineers",
+                        "text": "Virgo Engineers"
+                    },
+                    {
+                        "key": "Welspun Gujarat Stahl Rohren Limited",
+                        "text": "Welspun Gujarat Stahl Rohren Limited"
+                    },
+                    {
+                        "key": "Zunt Italiana",
+                        "text": "Zunt Italiana"
+                    },
+                    {
+                        "key": "SML",
+                        "text": "SML"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    },
+                    {
+                        "key": "L&T",
+                        "text": "L&T"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            }
+        ]
+    },
+    "MDPE": {
+        "Pipe": [
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    }
+                ]
+            },
+            {
+                "key": "Pipe Length",
+                "type": "Number"
+            },
+            {
+                "key": "Coil Number/Batch Number",
+                "type": "Text"
+            }
+        ],
+        "Elbow": [
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Angle",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "PE Elbow 32 mm 90 Deg",
+                        "text": "PE Elbow 32 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 30 Deg",
+                        "text": "PE Elbow 63 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 45 Deg",
+                        "text": "PE Elbow 63 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 63 mm 90 Deg",
+                        "text": "PE Elbow 63 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 30 Deg",
+                        "text": "PE Elbow 90 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 45 Deg",
+                        "text": "PE Elbow 90 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 90 mm 90 Deg",
+                        "text": "PE Elbow 90 mm 90 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 15 Deg",
+                        "text": "Steel Elbow 15 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 22.5 Deg",
+                        "text": "Steel Elbow 22.5 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 30 Deg",
+                        "text": "Steel Elbow 30 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 45 Deg",
+                        "text": "Steel Elbow 45 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 60 Deg",
+                        "text": "Steel Elbow 60 Deg"
+                    },
+                    {
+                        "key": "Steel Elbow 90 Deg",
+                        "text": "Steel Elbow 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 30 Deg",
+                        "text": "PE Elbow 125 mm 30 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 45 Deg",
+                        "text": "PE Elbow 125 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 125 mm 90 Deg",
+                        "text": "PE Elbow 125 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 180 mm 45 Deg",
+                        "text": "PE Elbow 180 mm 45 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 180 mm 90 Deg",
+                        "text": "PE Elbow 180 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 20 mm 90 Deg",
+                        "text": "PE Elbow 20 mm 90 Deg"
+                    },
+                    {
+                        "key": "PE Elbow 32 mm 45 Deg",
+                        "text": "PE Elbow 32 mm 45 Deg"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Other",
+                        "text": "Other"
+                    }
+                ]
+            },
+            {
+                "key": "Batch Number/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Reducer": [
+            {
+                "key": "Size",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "32mm X 20mm",
+                        "text": "32mm X 20mm"
+                    },
+                    {
+                        "key": "63mm X 32mm",
+                        "text": "63mm X 32mm"
+                    },
+                    {
+                        "key": "90mm X 63mm",
+                        "text": "90mm X 63mm"
+                    },
+                    {
+                        "key": "125mm X 32mm",
+                        "text": "125mm X 32mm"
+                    },
+                    {
+                        "key": "125mm X 90mm",
+                        "text": "125mm X 90mm"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    },
+                    {
+                        "key": "125mm X 63mm",
+                        "text": "125mm X 63mm"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Coupler": [
+            {
+                "key": "Diameter",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Other",
+                        "text": "Other"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Tee": [
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Size (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Other",
+                        "text": "Other"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Saddle": [
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Size (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "32mm X 20mm",
+                        "text": "32mm X 20mm"
+                    },
+                    {
+                        "key": "63mm X 32mm",
+                        "text": "63mm X 32mm"
+                    },
+                    {
+                        "key": "90mm X 32mm",
+                        "text": "90mm X 32mm"
+                    },
+                    {
+                        "key": "90mm X 63mm",
+                        "text": "90mm X 63mm"
+                    },
+                    {
+                        "key": "125mm X 32mm",
+                        "text": "125mm X 32mm"
+                    },
+                    {
+                        "key": "125mm X 90mm",
+                        "text": "125mm X 90mm"
+                    },
+                    {
+                        "key": "125mm X 63mm",
+                        "text": "125mm X 63mm"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "End Cap": [
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Other",
+                        "text": "Other"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Transition Fitting": [
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Diameter (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20mm X 1/2 inch",
+                        "text": "20mm X 1/2 inch"
+                    },
+                    {
+                        "key": "32mm X 1 inch",
+                        "text": "32mm X 1 inch"
+                    },
+                    {
+                        "key": "125mm X 4 inch",
+                        "text": "125mm X 4 inch"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "PE Valve": [
+            {
+                "key": "Size (mm)",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "20 mm",
+                        "text": "20 mm"
+                    },
+                    {
+                        "key": "32 mm",
+                        "text": "32 mm"
+                    },
+                    {
+                        "key": "63 mm",
+                        "text": "63 mm"
+                    },
+                    {
+                        "key": "90 mm",
+                        "text": "90 mm"
+                    },
+                    {
+                        "key": "125 mm",
+                        "text": "125 mm"
+                    },
+                    {
+                        "key": "160 mm",
+                        "text": "160 mm"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "AGRU Kunststofftechnik GmbH",
+                        "text": "AGRU Kunststofftechnik GmbH"
+                    },
+                    {
+                        "key": "Actaris Singapore Pte. Ltd.",
+                        "text": "Actaris Singapore Pte. Ltd."
+                    },
+                    {
+                        "key": "Actaris(Schlumberger/Actaris/Itron)",
+                        "text": "Actaris(Schlumberger/Actaris/Itron)"
+                    },
+                    {
+                        "key": "Audco India Ltd.",
+                        "text": "Audco India Ltd."
+                    },
+                    {
+                        "key": "B.D.K Engineering Industries Ltd.",
+                        "text": "B.D.K Engineering Industries Ltd."
+                    },
+                    {
+                        "key": "Belco Engineers",
+                        "text": "Belco Engineers"
+                    },
+                    {
+                        "key": "Bharat Forge",
+                        "text": "Bharat Forge"
+                    },
+                    {
+                        "key": "Bryan Donkin",
+                        "text": "Bryan Donkin"
+                    },
+                    {
+                        "key": "CORRTECH INTERNATIONAL PVT LTD",
+                        "text": "CORRTECH INTERNATIONAL PVT LTD"
+                    },
+                    {
+                        "key": "CSA Fittings",
+                        "text": "CSA Fittings"
+                    },
+                    {
+                        "key": "Central Stores",
+                        "text": "Central Stores"
+                    },
+                    {
+                        "key": "Control Plus",
+                        "text": "Control Plus"
+                    },
+                    {
+                        "key": "Daniel Measurements & Control (India) Pvt. Ltd.",
+                        "text": "Daniel Measurements & Control (India) Pvt. Ltd."
+                    },
+                    {
+                        "key": "Delta Fluids Products Ltd.",
+                        "text": "Delta Fluids Products Ltd."
+                    },
+                    {
+                        "key": "EPC Industries Ltd.",
+                        "text": "EPC Industries Ltd."
+                    },
+                    {
+                        "key": "Elster Jeavons Ltd.",
+                        "text": "Elster Jeavons Ltd."
+                    },
+                    {
+                        "key": "Elster-Instromet India Pvt. Ltd.",
+                        "text": "Elster-Instromet India Pvt. Ltd."
+                    },
+                    {
+                        "key": "Emerson Process Management",
+                        "text": "Emerson Process Management"
+                    },
+                    {
+                        "key": "Florentini",
+                        "text": "Florentini"
+                    },
+                    {
+                        "key": "Flowbend Engineers (Fitech Industries)",
+                        "text": "Flowbend Engineers (Fitech Industries)"
+                    },
+                    {
+                        "key": "Flowchem Industries",
+                        "text": "Flowchem Industries"
+                    },
+                    {
+                        "key": "Francel",
+                        "text": "Francel"
+                    },
+                    {
+                        "key": "Fusion Provida",
+                        "text": "Fusion Provida"
+                    },
+                    {
+                        "key": "Georg Fischer",
+                        "text": "Georg Fischer"
+                    },
+                    {
+                        "key": "Glynwed Pipe Systems (India) Ltd.",
+                        "text": "Glynwed Pipe Systems (India) Ltd."
+                    },
+                    {
+                        "key": "Gorter",
+                        "text": "Gorter"
+                    },
+                    {
+                        "key": "Gorter Controls BV",
+                        "text": "Gorter Controls BV"
+                    },
+                    {
+                        "key": "Greenglobe",
+                        "text": "Greenglobe"
+                    },
+                    {
+                        "key": "Hawa Valves",
+                        "text": "Hawa Valves"
+                    },
+                    {
+                        "key": "International Gas Apparatus (IGA)",
+                        "text": "International Gas Apparatus (IGA)"
+                    },
+                    {
+                        "key": "Itron",
+                        "text": "Itron"
+                    },
+                    {
+                        "key": "Jain Irrigation Systems Ltd.",
+                        "text": "Jain Irrigation Systems Ltd."
+                    },
+                    {
+                        "key": "Jeavons",
+                        "text": "Jeavons"
+                    },
+                    {
+                        "key": "Kimplas Piping",
+                        "text": "Kimplas Piping"
+                    },
+                    {
+                        "key": "Kirti Industries Ltd.",
+                        "text": "Kirti Industries Ltd."
+                    },
+                    {
+                        "key": "Lloyds steel Industries",
+                        "text": "Lloyds steel Industries"
+                    },
+                    {
+                        "key": "Logicon",
+                        "text": "Logicon"
+                    },
+                    {
+                        "key": "M. Dhara & Brothers",
+                        "text": "M. Dhara & Brothers"
+                    },
+                    {
+                        "key": "M.P. Engineering",
+                        "text": "M.P. Engineering"
+                    },
+                    {
+                        "key": "Maharashtra Seamless Limited",
+                        "text": "Maharashtra Seamless Limited"
+                    },
+                    {
+                        "key": "Max CNG Services",
+                        "text": "Max CNG Services"
+                    },
+                    {
+                        "key": "Mesura",
+                        "text": "Mesura"
+                    },
+                    {
+                        "key": "Microfinish/Automech",
+                        "text": "Microfinish/Automech"
+                    },
+                    {
+                        "key": "Modern Stores & Engineering Concern",
+                        "text": "Modern Stores & Engineering Concern"
+                    },
+                    {
+                        "key": "National Organic Chemical Industries Ltd. (NOCIL)",
+                        "text": "National Organic Chemical Industries Ltd. (NOCIL)"
+                    },
+                    {
+                        "key": "Nirmal Industrial Control",
+                        "text": "Nirmal Industrial Control"
+                    },
+                    {
+                        "key": "Nordstrom Valves Inc.",
+                        "text": "Nordstrom Valves Inc."
+                    },
+                    {
+                        "key": "Nuova Giungas SRL",
+                        "text": "Nuova Giungas SRL"
+                    },
+                    {
+                        "key": "Ori-Plast Industries",
+                        "text": "Ori-Plast Industries"
+                    },
+                    {
+                        "key": "Oswal",
+                        "text": "Oswal"
+                    },
+                    {
+                        "key": "PSL Ltd.",
+                        "text": "PSL Ltd."
+                    },
+                    {
+                        "key": "Pennwalt Agru Plastics Ltd.",
+                        "text": "Pennwalt Agru Plastics Ltd."
+                    },
+                    {
+                        "key": "Pietro Fiorrentini",
+                        "text": "Pietro Fiorrentini"
+                    },
+                    {
+                        "key": "Pioneer Polyfeb Ltd.",
+                        "text": "Pioneer Polyfeb Ltd."
+                    },
+                    {
+                        "key": "Polytec",
+                        "text": "Polytec"
+                    },
+                    {
+                        "key": "RMG Autometers Gas Technologies Ltd.",
+                        "text": "RMG Autometers Gas Technologies Ltd."
+                    },
+                    {
+                        "key": "SKN",
+                        "text": "SKN"
+                    },
+                    {
+                        "key": "Schlumberger",
+                        "text": "Schlumberger"
+                    },
+                    {
+                        "key": "Siddharth & Gautam",
+                        "text": "Siddharth & Gautam"
+                    },
+                    {
+                        "key": "Sperryn",
+                        "text": "Sperryn"
+                    },
+                    {
+                        "key": "Surya Roshni Ltd.",
+                        "text": "Surya Roshni Ltd."
+                    },
+                    {
+                        "key": "Swastik Lloyds Engg. Pvt. Ltd.",
+                        "text": "Swastik Lloyds Engg. Pvt. Ltd."
+                    },
+                    {
+                        "key": "TaeWon Industries Technology Inc.",
+                        "text": "TaeWon Industries Technology Inc."
+                    },
+                    {
+                        "key": "Tartarini",
+                        "text": "Tartarini"
+                    },
+                    {
+                        "key": "Teekay Tubes",
+                        "text": "Teekay Tubes"
+                    },
+                    {
+                        "key": "Tube Products Inc.",
+                        "text": "Tube Products Inc."
+                    },
+                    {
+                        "key": "Uponor",
+                        "text": "Uponor"
+                    },
+                    {
+                        "key": "Vanaz",
+                        "text": "Vanaz"
+                    },
+                    {
+                        "key": "Vijetech Engineers (earlier JRD Engineers)",
+                        "text": "Vijetech Engineers (earlier JRD Engineers)"
+                    },
+                    {
+                        "key": "Virgo Engineers",
+                        "text": "Virgo Engineers"
+                    },
+                    {
+                        "key": "Welspun Gujarat Stahl Rohren Limited",
+                        "text": "Welspun Gujarat Stahl Rohren Limited"
+                    },
+                    {
+                        "key": "Zunt Italiana",
+                        "text": "Zunt Italiana"
+                    },
+                    {
+                        "key": "SML",
+                        "text": "SML"
+                    },
+                    {
+                        "key": "DAEYOUN",
+                        "text": "DAEYOUN"
+                    },
+                    {
+                        "key": "Unknown",
+                        "text": "Unknown"
+                    }
+                ]
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Service Regulator": [
+            {
+                "key": "Serial Number",
+                "type": "Text"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch No/Lot No",
+                "type": "Text"
+            }
+        ],
+        "IMS-MRS": [
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Serial Number",
+                "type": "Text"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch Number/Lot No",
+                "type": "Text"
+            }
+        ],
+        "DRS": [
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch Number/Lot No",
+                "type": "Text"
+            }
+        ],
+        "Commercial Meters": [
+            {
+                "key": "Capacity",
+                "type": "Number"
+            },
+            {
+                "key": "Size",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "G2.5",
+                        "text": "G2.5"
+                    },
+                    {
+                        "key": "G4",
+                        "text": "G4"
+                    },
+                    {
+                        "key": "G6",
+                        "text": "G6"
+                    },
+                    {
+                        "key": "G10",
+                        "text": "G10"
+                    },
+                    {
+                        "key": "G16",
+                        "text": "G16"
+                    },
+                    {
+                        "key": "G25",
+                        "text": "G25"
+                    },
+                    {
+                        "key": "G40",
+                        "text": "G40"
+                    },
+                    {
+                        "key": "G65",
+                        "text": "G65"
+                    }
+                ]
+            },
+            {
+                "key": "Quantity",
+                "type": "Number"
+            },
+            {
+                "key": "Meter Number",
+                "type": "Text"
+            },
+            {
+                "key": "Meter Type",
+                "type": "Dropdown",
+                "options": [
+                    {
+                        "key": "Diaphragm",
+                        "text": "Diaphragm"
+                    },
+                    {
+                        "key": "Orifice",
+                        "text": "Orifice"
+                    },
+                    {
+                        "key": "RPD",
+                        "text": "RPD"
+                    },
+                    {
+                        "key": "Thermal",
+                        "text": "Thermal"
+                    },
+                    {
+                        "key": "USM",
+                        "text": "USM"
+                    }
+                ]
+            },
+            {
+                "key": "Manufacturer",
+                "type": "Text"
+            },
+            {
+                "key": "Barcode",
+                "type": "Text"
+            },
+            {
+                "key": "Batch Number/Lot No",
+                "type": "Text"
+            }
+        ]
+    },
+    "Validation": {
+        "MDPE": {
+            "Pipe": {
+                "Mandatory": [
+                    "Coil Number/Batch Number"
+                ],
+                "Duplicate": [
+                    "Coil Number/Batch Number"
+                ]
+            }
+        }
+    }
+}

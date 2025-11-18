@@ -1,0 +1,1 @@
+var mongoose = require('mongoose');var mongoosePaginate = require('mongoose-paginate');var newForm = new mongoose.Schema({ any: mongoose.Schema.Types.Mixed },{strict:false});newForm.plugin(mongoosePaginate);module.exports = mongoose.model('02f05e510000000000000000s', newForm);

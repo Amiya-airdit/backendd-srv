@@ -1,0 +1,8430 @@
+{
+  "namespace": "Pratham",
+  "definitions": {
+    "Pratham.Departments": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "postalcode": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Date"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "creationDate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "Pratham.Users": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "email": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "adminType": {
+          "type": "cds.Integer"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "isUserLocatorActive": {
+          "type": "cds.Boolean"
+        },
+        "selectedGroupList": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "isUserUpdatePermissionActive": {
+          "type": "cds.Boolean"
+        },
+        "admingroup": {
+          "type": "cds.String"
+        },
+        "assignedLayers": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "zone": {
+          "type": "cds.String"
+        },
+        "vender": {
+          "type": "cds.String"
+        },
+        "adminlist": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdByMailID": {
+          "type": "cds.String"
+        },
+        "isFirstLogin": {
+          "type": "cds.Boolean"
+        },
+        "deviceDetails": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "lastLoggedInTime": {
+          "type": "cds.DateTime"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.Integer"
+        },
+        "password": {
+          "type": "cds.String"
+        },
+        "doj": {
+          "type": "cds.DateTime"
+        },
+        "dob": {
+          "type": "cds.DateTime"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "accountLockedOn": {
+          "type": "cds.DateTime"
+        },
+        "numberOfAttemptsWithWrongPassword": {
+          "type": "cds.Integer"
+        },
+        "isAccountLocked": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "Pratham.formviews": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "type": "cds.String"
+        },
+        "allocatedDepartments": {
+          "type": "cds.String"
+        },
+        "displayField": {
+          "type": "cds.String"
+        },
+        "formzCategory": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "Pratham.Assets": {
+      "kind": "entity",
+      "elements": {
+        "UniqueId": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "isMediaAvailable": {
+          "type": "cds.Boolean"
+        },
+        "references": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "lastModifiedDate": {
+          "type": "cds.Timestamp"
+        },
+        "lastModifiedBy": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "geoFields": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "mandatoryFields": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "type": "cds.String"
+        },
+        "allocatedcategories": {
+          "type": "cds.String"
+        },
+        "allocatedDepartments": {
+          "type": "cds.String"
+        },
+        "displayField": {
+          "type": "cds.String"
+        },
+        "templateoriginalName": {
+          "type": "cds.String"
+        },
+        "locationField": {
+          "type": "cds.String"
+        },
+        "shareGroup": {
+          "type": "cds.String"
+        },
+        "generatedIdForFileAttachment": {
+          "type": "cds.String"
+        },
+        "formzCategory": {
+          "type": "cds.String"
+        },
+        "allocatedUsers": {
+          "type": "cds.String"
+        },
+        "alternativeMailid": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.Integer"
+        },
+        "isRuleDefined": {
+          "type": "cds.Boolean"
+        },
+        "maxZoomLevel": {
+          "type": "cds.Integer"
+        },
+        "minZoomLevel": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "Pratham.project": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.UUID"
+        },
+        "networkComprise": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Pratham.NetworkComprise",
+          "keys": []
+        },
+        "estimatedStartDate": {
+          "type": "cds.Timestamp"
+        },
+        "estimatedEndDate": {
+          "type": "cds.Timestamp"
+        },
+        "shortname": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "Steel": {
+          "type": "cds.Association",
+          "target": "Pratham.Steel",
+          "keys": []
+        },
+        "serviceRegulator": {
+          "type": "cds.Integer"
+        },
+        "transitionFitting": {
+          "type": "cds.Integer"
+        },
+        "tee": {
+          "type": "cds.Integer"
+        },
+        "saddle": {
+          "type": "cds.Integer"
+        },
+        "reducer": {
+          "type": "cds.Integer"
+        },
+        "pipe": {
+          "type": "cds.Integer"
+        },
+        "peValve": {
+          "type": "cds.Integer"
+        },
+        "mrs": {
+          "type": "cds.Integer"
+        },
+        "marker": {
+          "type": "cds.Integer"
+        },
+        "endCap": {
+          "type": "cds.Integer"
+        },
+        "drs": {
+          "type": "cds.Integer"
+        },
+        "coupler": {
+          "type": "cds.Integer"
+        },
+        "commercialMeters": {
+          "type": "cds.Integer"
+        },
+        "coil": {
+          "type": "cds.Integer"
+        },
+        "elbow": {
+          "type": "cds.Integer"
+        },
+        "ndtagency": {
+          "type": "cds.String"
+        },
+        "pipediameter": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "efmachineserialnumber": {
+          "type": "cds.String"
+        },
+        "projectarea": {
+          "type": "cds.String"
+        },
+        "chargearea": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "grade": {
+          "type": "cds.String"
+        },
+        "ffd": {
+          "type": "cds.String"
+        },
+        "ponumber": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "reportUpdates": {
+          "type": "cds.Boolean"
+        },
+        "sequenceId": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "pressure": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "referenceproject": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "projectlength": {
+          "type": "cds.Integer"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "geojson": {
+          "type": "cds.String"
+        },
+        "chainagefrom": {
+          "type": "cds.String"
+        },
+        "chainageto": {
+          "type": "cds.String"
+        },
+        "contractorno": {
+          "type": "cds.String"
+        },
+        "pmcno": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Pratham.PMCNo",
+          "keys": [
+            {
+              "ref": [
+                "_id"
+              ]
+            }
+          ]
+        },
+        "clientno": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "assigned": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Pratham.AssignedUsers",
+          "keys": []
+        },
+        "assignedUsers": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "Pratham.AssignedUsers",
+          "keys": []
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "statusOfTheTask": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "workflowStatus": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "workflowAssignedBy": {
+          "type": "cds.Association",
+          "target": "Pratham.WorkflowAssignedBy",
+          "keys": []
+        },
+        "workflowName": {
+          "type": "cds.String"
+        },
+        "workFlowAssignedTo": {
+          "type": "cds.String"
+        },
+        "workAssignmentLevel": {
+          "type": "cds.Integer"
+        },
+        "IsReassign": {
+          "type": "cds.Boolean"
+        },
+        "Date": {
+          "type": "cds.Timestamp"
+        },
+        "Comments": {
+          "type": "cds.String"
+        },
+        "isPrepopAttached": {
+          "type": "cds.Boolean"
+        },
+        "taskType": {
+          "type": "cds.Boolean"
+        },
+        "projectID": {
+          "type": "cds.String"
+        },
+        "users": {
+          "type": "cds.String"
+        },
+        "lastDataReqTime": {
+          "type": "cds.DateTime"
+        },
+        "endDate": {
+          "type": "cds.Timestamp"
+        },
+        "startDate": {
+          "type": "cds.Timestamp"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "isClosed": {
+          "type": "cds.Boolean"
+        },
+        "createdTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "description": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.NetworkComprise": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.Steel": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        },
+        "Bend": {
+          "type": "cds.Integer"
+        },
+        "Cap": {
+          "type": "cds.Integer"
+        },
+        "Valve": {
+          "type": "cds.Integer"
+        },
+        "Elbow": {
+          "type": "cds.Integer"
+        },
+        "Reducer": {
+          "type": "cds.Integer"
+        },
+        "Tee": {
+          "type": "cds.Integer"
+        },
+        "Pipe": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "Pratham.EquipmentType": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.ContractorNo": {
+      "kind": "entity",
+      "elements": {
+        "_id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.PMCNo": {
+      "kind": "entity",
+      "elements": {
+        "_id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.ClientNo": {
+      "kind": "entity",
+      "elements": {
+        "_id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.WorkflowAssignedBy": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "Pratham.AssignedUsers": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "Pratham.xyz": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "Pratham.FieldUser": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.Integer"
+        },
+        "privilege": {
+          "type": "cds.String"
+        },
+        "numberOfAttemptsWithWrongPassword": {
+          "type": "cds.Integer"
+        },
+        "isAccountLocked": {
+          "type": "cds.Boolean"
+        },
+        "adminRole": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "lastLoggedInTime": {
+          "type": "cds.Timestamp"
+        },
+        "deviceDetails": {
+          "type": "cds.String"
+        },
+        "isFirstLogin": {
+          "type": "cds.Boolean"
+        },
+        "createdByMailID": {
+          "type": "cds.String"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "adminlist": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Timestamp"
+        },
+        "selectedGroupList": {
+          "type": "cds.String"
+        },
+        "isUserLocatorActive": {
+          "type": "cds.Boolean"
+        },
+        "signurl": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "password": {
+          "type": "cds.String"
+        },
+        "accountLockedOn": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "Pratham.ActivityLog": {
+      "kind": "entity",
+      "elements": {
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "activity": {
+          "type": "cds.String"
+        },
+        "adminname": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "timestamp": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "source": {
+          "type": "cds.String"
+        },
+        "deviceUUID": {
+          "type": "cds.String"
+        },
+        "deviceModel": {
+          "type": "cds.String"
+        },
+        "taskId": {
+          "type": "cds.String"
+        },
+        "taskName": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.String"
+        },
+        "formDescription": {
+          "type": "cds.String"
+        },
+        "fromDate": {
+          "type": "cds.String"
+        },
+        "toDate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp": {
+      "@source": "srv/one.cds",
+      "kind": "service"
+    },
+    "agp.Departments": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "Pratham.Departments"
+          ]
+        }
+      },
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "postalcode": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Date"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "creationDate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ActivityLog": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "Pratham.ActivityLog"
+          ]
+        }
+      },
+      "elements": {
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "activity": {
+          "type": "cds.String"
+        },
+        "adminname": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "timestamp": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "source": {
+          "type": "cds.String"
+        },
+        "deviceUUID": {
+          "type": "cds.String"
+        },
+        "deviceModel": {
+          "type": "cds.String"
+        },
+        "taskId": {
+          "type": "cds.String"
+        },
+        "taskName": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.String"
+        },
+        "formDescription": {
+          "type": "cds.String"
+        },
+        "fromDate": {
+          "type": "cds.String"
+        },
+        "toDate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DocumentUpload": {
+      "kind": "action",
+      "params": {
+        "content": {
+          "type": "cds.String"
+        },
+        "uploadedBy": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "agp.POC": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.StoresShema": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FileUploads": {
+      "kind": "entity",
+      "elements": {
+        "fileName": {
+          "type": "cds.String"
+        },
+        "fileType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "userEmail": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "fileContent": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.xyz": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DocumentUploads": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "types": {
+          "type": "cds.String"
+        },
+        "allDoc": {
+          "type": "cds.Boolean"
+        },
+        "asset": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "mainId": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getAllContractor": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getAllVendors": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getAllClient": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getAllPMC": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FieldUser": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.Integer"
+        },
+        "privilege": {
+          "type": "cds.String"
+        },
+        "numberOfAttemptsWithWrongPassword": {
+          "type": "cds.Integer"
+        },
+        "isAccountLocked": {
+          "type": "cds.Boolean"
+        },
+        "adminRole": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "lastLoggedInTime": {
+          "type": "cds.Timestamp"
+        },
+        "deviceDetails": {
+          "type": "cds.String"
+        },
+        "isFirstLogin": {
+          "type": "cds.Boolean"
+        },
+        "createdByMailID": {
+          "type": "cds.String"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "adminlist": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Timestamp"
+        },
+        "selectedGroupList": {
+          "type": "cds.String"
+        },
+        "isUserLocatorActive": {
+          "type": "cds.Boolean"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "password": {
+          "type": "cds.String"
+        },
+        "accountLockedOn": {
+          "type": "cds.Timestamp"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "lastname": {
+          "type": "cds.String"
+        },
+        "creationDate": {
+          "type": "cds.String"
+        },
+        "signurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DeviceData": {
+      "kind": "entity",
+      "elements": {
+        "UUID": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "appVersion": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "requestedUser": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "lastUpdated": {
+          "type": "cds.DateTime"
+        },
+        "deviceType": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.DateTime"
+        },
+        "version": {
+          "type": "cds.String"
+        },
+        "platform": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "MacAddress": {
+          "type": "cds.String"
+        },
+        "Model": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "fcmKey": {
+          "type": "cds.String"
+        },
+        "deviceModel": {
+          "type": "cds.String"
+        },
+        "deviceUUID": {
+          "type": "cds.String"
+        },
+        "source": {
+          "type": "cds.String"
+        },
+        "activity": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "timestamp": {
+          "type": "cds.DateTime"
+        }
+      }
+    },
+    "agp.deviceLogin": {
+      "kind": "entity",
+      "elements": {
+        "appVersion": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "requestedUser": {
+          "type": "cds.String"
+        },
+        "deviceType": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "version": {
+          "type": "cds.String"
+        },
+        "platform": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "UUID": {
+          "type": "cds.String"
+        },
+        "MacAddress": {
+          "type": "cds.String"
+        },
+        "Model": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "fcmKey": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DeviceLogOut": {
+      "kind": "entity",
+      "elements": {
+        "version": {
+          "type": "cds.String"
+        },
+        "deviceModel": {
+          "type": "cds.String"
+        },
+        "source": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "activity": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DeviceActivity": {
+      "kind": "entity",
+      "elements": {
+        "UUID": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "requestedUser": {
+          "type": "cds.String"
+        },
+        "lastUpdated": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "Model": {
+          "type": "cds.String"
+        },
+        "timestamp": {
+          "type": "cds.DateTime"
+        },
+        "fromDate": {
+          "type": "cds.String"
+        },
+        "toDate": {
+          "type": "cds.String"
+        },
+        "deviceModel": {
+          "type": "cds.String"
+        },
+        "deviceUUID": {
+          "type": "cds.String"
+        },
+        "source": {
+          "type": "cds.String"
+        },
+        "activity": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.BTPUser": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "lastname": {
+          "type": "cds.String"
+        },
+        "isActive": {
+          "type": "cds.Boolean"
+        },
+        "userId": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "mailVerified": {
+          "type": "cds.Boolean"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "fullname": {
+          "type": "cds.String"
+        },
+        "signurl": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "agp.ProjectAssetsRecords": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "asset": {
+          "type": "cds.String"
+        },
+        "details": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "formDetails": {
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "skeleton": {
+          "type": "cds.String"
+        },
+        "insertResult": {
+          "type": "cds.String"
+        },
+        "updateResult": {
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "id": {
+          "type": "cds.String"
+        },
+        "isGeoDataAvailableForForm": {
+          "type": "cds.Boolean"
+        },
+        "totalCount": {
+          "type": "cds.String"
+        },
+        "QcStatus": {
+          "type": "cds.String"
+        },
+        "geoFilter": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.RecordData": {
+      "kind": "entity",
+      "elements": {
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "skeletonData": {
+          "type": "cds.String"
+        },
+        "recordData": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getCoordinates": {
+      "kind": "entity",
+      "elements": {
+        "recordId": {
+          "type": "cds.String"
+        },
+        "coordinates": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ProjectActivitiesRecords": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "asset": {
+          "type": "cds.String"
+        },
+        "details": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "formDetails": {
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "skeleton": {
+          "type": "cds.String"
+        },
+        "insertResult": {
+          "type": "cds.String"
+        },
+        "updateResult": {
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "id": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ProjectAssetsComponents": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "objecttype": {
+          "type": "cds.String"
+        },
+        "details": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "formDetails": {
+          "type": "cds.String"
+        },
+        "projectDetails": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ProjectActivityComponents": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "objecttype": {
+          "type": "cds.String"
+        },
+        "details": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "formDetails": {
+          "type": "cds.String"
+        },
+        "projectDetails": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ProjectActivityRecords": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "asset": {
+          "type": "cds.String"
+        },
+        "details": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "formDetails": {
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "skeleton": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "isGeoDataAvailableForForm": {
+          "type": "cds.Boolean"
+        },
+        "totalCount": {
+          "type": "cds.String"
+        },
+        "QcStatus": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.QCWorkflows": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "reviewer": {
+          "type": "cds.String"
+        },
+        "comments": {
+          "type": "cds.String"
+        },
+        "signurl": {
+          "type": "cds.String"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "engineerRectificationSteps": {
+          "type": "cds.Boolean"
+        },
+        "qualityRejection": {
+          "type": "cds.Boolean"
+        },
+        "dataRejection": {
+          "type": "cds.Boolean"
+        },
+        "reviewedDate": {
+          "type": "cds.Date"
+        },
+        "record": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.QCDashboard": {
+      "kind": "entity",
+      "elements": {
+        "AssetName": {
+          "type": "cds.String"
+        },
+        "Approved": {
+          "type": "cds.String"
+        },
+        "Revalidated": {
+          "type": "cds.String"
+        },
+        "Rejected": {
+          "type": "cds.String"
+        },
+        "Total": {
+          "type": "cds.String"
+        },
+        "Pending": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Stores": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "items": {
+          "type": "cds.String"
+        },
+        "Total": {
+          "type": "cds.String"
+        },
+        "TotalQuantity": {
+          "type": "cds.String"
+        },
+        "TotalLength": {
+          "type": "cds.String"
+        },
+        "RemainingLength": {
+          "type": "cds.String"
+        },
+        "ConsumedLength": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.String"
+        },
+        "RemainingQuantity": {
+          "type": "cds.String"
+        },
+        "secondPipeNo": {
+          "type": "cds.String"
+        },
+        "firstPipeLength": {
+          "type": "cds.String"
+        },
+        "firstPipeNo": {
+          "type": "cds.String"
+        },
+        "secondPipeLength": {
+          "type": "cds.String"
+        },
+        "PipeNo": {
+          "type": "cds.String"
+        },
+        "PipeNos": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "PipeLength": {
+          "type": "cds.String"
+        },
+        "operation": {
+          "type": "cds.String"
+        },
+        "pipeReference": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "updatedPipes": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "Pipes": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "assetName": {
+          "type": "cds.String"
+        },
+        "ids": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "releaseStatus": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getPipes": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "pipeReference": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.vendors": {
+      "kind": "entity",
+      "elements": {
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "createdByEmailID": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "img": {
+          "type": "cds.String"
+        },
+        "uniqueFields": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.StoreUser": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "vendors": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.Integer"
+        },
+        "privilege": {
+          "type": "cds.String"
+        },
+        "numberOfAttemptsWithWrongPassword": {
+          "type": "cds.Integer"
+        },
+        "isAccountLocked": {
+          "type": "cds.Boolean"
+        },
+        "adminRole": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.String"
+        },
+        "lastLoggedInTime": {
+          "type": "cds.Timestamp"
+        },
+        "deviceDetails": {
+          "type": "cds.String"
+        },
+        "isFirstLogin": {
+          "type": "cds.Boolean"
+        },
+        "createdByMailID": {
+          "type": "cds.String"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "adminlist": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Timestamp"
+        },
+        "selectedGroupList": {
+          "type": "cds.String"
+        },
+        "isUserLocatorActive": {
+          "type": "cds.Boolean"
+        },
+        "signurl": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "email": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "lastname": {
+          "type": "cds.String"
+        },
+        "password": {
+          "type": "cds.String"
+        },
+        "accountLockedOn": {
+          "type": "cds.Timestamp"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "creationDate": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "typeOfUser": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Groups": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "groupName": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "members": {
+          "items": {
+            "type": "agp.Member"
+          }
+        }
+      }
+    },
+    "agp.Member": {
+      "kind": "type",
+      "elements": {
+        "value": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Assets": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.String"
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "isMediaAvailable": {
+          "type": "cds.Boolean"
+        },
+        "references": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "lastModifiedDate": {
+          "type": "cds.Timestamp"
+        },
+        "lastModifiedBy": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "geoFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "mandatoryFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "dependentFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "allocatedcategories": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "allocatedDepartments": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "displayField": {
+          "items": {
+            "elements": {
+              "label": {
+                "type": "cds.String"
+              },
+              "id": {
+                "type": "cds.String"
+              }
+            }
+          }
+        },
+        "templateoriginalName": {
+          "type": "cds.String"
+        },
+        "locationField": {
+          "items": {
+            "elements": {
+              "label": {
+                "type": "cds.String"
+              },
+              "id": {
+                "type": "cds.String"
+              }
+            }
+          }
+        },
+        "shareGroup": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "generatedIdForFileAttachment": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "formzCategory": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "allocatedUsers": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "alternativeMailid": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.Integer"
+        },
+        "isRuleDefined": {
+          "type": "cds.Boolean"
+        },
+        "maxZoomLevel": {
+          "type": "cds.Integer"
+        },
+        "minZoomLevel": {
+          "type": "cds.Integer"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "ownerMailId": {
+          "type": "cds.String"
+        },
+        "ownerName": {
+          "type": "cds.String"
+        },
+        "workInstructions": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.activity": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.String"
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "allocatedDepartments": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "displayField": {
+          "items": {
+            "elements": {
+              "label": {
+                "type": "cds.String"
+              },
+              "id": {
+                "type": "cds.String"
+              }
+            }
+          }
+        },
+        "formzCategory": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "ownerMailId": {
+          "type": "cds.String"
+        },
+        "ownerName": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "workInstructions": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.activityAssetPreview": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "label": {
+          "type": "cds.String"
+        },
+        "isRequired": {
+          "type": "cds.Boolean"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "form": {
+          "type": "cds.String"
+        },
+        "placeholder": {
+          "type": "cds.String"
+        },
+        "size": {
+          "type": "cds.String"
+        },
+        "defaultValue": {
+          "type": "cds.String"
+        },
+        "minLength": {
+          "type": "cds.String"
+        },
+        "maxLength": {
+          "type": "cds.String"
+        },
+        "isUnderHeading": {
+          "type": "cds.String"
+        },
+        "isDependentField": {
+          "type": "cds.Boolean"
+        },
+        "disabled": {
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "typeChange": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "position": {
+          "type": "cds.String"
+        },
+        "isAllowMultiselection": {
+          "type": "cds.String"
+        },
+        "tablename": {
+          "type": "cds.String"
+        },
+        "options": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ActivityFieldDetails": {
+      "kind": "entity",
+      "elements": {
+        "formId": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "formData": {
+          "type": "cds.String"
+        },
+        "skeletonData": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "isRuleDefined": {
+          "type": "cds.Boolean"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "isMediaAvailable": {
+          "type": "cds.Boolean"
+        },
+        "references": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "lastModifiedDate": {
+          "type": "cds.DateTime"
+        },
+        "lastModifiedBy": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "alternativeMailid": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.DateTime"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.Integer"
+        },
+        "FormSkeleton": {
+          "type": "cds.String"
+        },
+        "isWholeSkeleton": {
+          "type": "cds.Boolean"
+        },
+        "isCreateNewForm": {
+          "type": "cds.Boolean"
+        },
+        "formSkeletonLevelChanges": {
+          "type": "cds.String"
+        },
+        "updatedData": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "displayField": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.DisplayField",
+          "keys": []
+        },
+        "newFormName": {
+          "type": "cds.String"
+        },
+        "locationField": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.DisplayField",
+          "keys": []
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "ownerMailId": {
+          "type": "cds.String"
+        },
+        "ownerName": {
+          "type": "cds.String"
+        },
+        "workInstructions": {
+          "type": "cds.String"
+        },
+        "assetType": {
+          "type": "cds.String"
+        },
+        "formUpdate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.AssetFieldDetails": {
+      "kind": "entity",
+      "elements": {
+        "formId": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "formData": {
+          "type": "cds.String"
+        },
+        "skeletonData": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "isRuleDefined": {
+          "type": "cds.Boolean"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "isMediaAvailable": {
+          "type": "cds.Boolean"
+        },
+        "references": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "lastModifiedDate": {
+          "type": "cds.DateTime"
+        },
+        "lastModifiedBy": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "alternativeMailid": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.DateTime"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.Integer"
+        },
+        "FormSkeleton": {
+          "type": "cds.String"
+        },
+        "isWholeSkeleton": {
+          "type": "cds.Boolean"
+        },
+        "isCreateNewForm": {
+          "type": "cds.Boolean"
+        },
+        "formSkeletonLevelChanges": {
+          "type": "cds.String"
+        },
+        "updatedData": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "displayField": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.DisplayField",
+          "keys": []
+        },
+        "newFormName": {
+          "type": "cds.String"
+        },
+        "locationField": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.DisplayField",
+          "keys": []
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "ownerMailId": {
+          "type": "cds.String"
+        },
+        "ownerName": {
+          "type": "cds.String"
+        },
+        "workInstructions": {
+          "type": "cds.String"
+        },
+        "assetType": {
+          "type": "cds.String"
+        },
+        "formUpdate": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DisplayField": {
+      "kind": "entity",
+      "elements": {
+        "formId": {
+          "type": "cds.String"
+        },
+        "id": {
+          "type": "cds.String"
+        },
+        "label": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administrators": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.String"
+        },
+        "lastname": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "imagefilename": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "signurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.UserManagement": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "lastname": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "departments": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdByMailID": {
+          "type": "cds.String"
+        },
+        "signature": {
+          "type": "cds.String"
+        },
+        "vendors": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "agp.administratorsUsernameF4Help": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "firstname": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorsStatusF4Help": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.userTypes": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.allusertype": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.adminusertype": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.deptName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usrcnt": {
+      "kind": "entity",
+      "@readonly": true,
+      "elements": {
+        "adminType": {
+          "@title": "adminType",
+          "key": true,
+          "type": "cds.String"
+        },
+        "activeCount": {
+          "@title": "activeCount",
+          "type": "cds.Integer"
+        },
+        "inactiveCount": {
+          "@title": "inactiveCount",
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.usrcntdept": {
+      "kind": "entity",
+      "@readonly": true,
+      "elements": {
+        "deptType": {
+          "@title": "deptname",
+          "key": true,
+          "type": "cds.String"
+        },
+        "totalCount": {
+          "@title": "totalCount",
+          "type": "cds.Integer"
+        },
+        "usercount": {
+          "@title": "usercount",
+          "type": "cds.Integer"
+        },
+        "users": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.mobileassets": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "Pratham.Assets"
+          ]
+        }
+      },
+      "elements": {
+        "UniqueId": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "applicationType": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "isMediaAvailable": {
+          "type": "cds.Boolean"
+        },
+        "references": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "lastModifiedDate": {
+          "type": "cds.Timestamp"
+        },
+        "lastModifiedBy": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "geoFields": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "mandatoryFields": {
+          "type": "cds.String"
+        },
+        "dependentFields": {
+          "type": "cds.String"
+        },
+        "allocatedcategories": {
+          "type": "cds.String"
+        },
+        "allocatedDepartments": {
+          "type": "cds.String"
+        },
+        "displayField": {
+          "type": "cds.String"
+        },
+        "templateoriginalName": {
+          "type": "cds.String"
+        },
+        "locationField": {
+          "type": "cds.String"
+        },
+        "shareGroup": {
+          "type": "cds.String"
+        },
+        "generatedIdForFileAttachment": {
+          "type": "cds.String"
+        },
+        "formzCategory": {
+          "type": "cds.String"
+        },
+        "allocatedUsers": {
+          "type": "cds.String"
+        },
+        "alternativeMailid": {
+          "type": "cds.String"
+        },
+        "category": {
+          "type": "cds.String"
+        },
+        "isVisible": {
+          "type": "cds.Boolean"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "createdTime": {
+          "type": "cds.Timestamp"
+        },
+        "formType": {
+          "type": "cds.String"
+        },
+        "version": {
+          "type": "cds.Integer"
+        },
+        "isRuleDefined": {
+          "type": "cds.Boolean"
+        },
+        "maxZoomLevel": {
+          "type": "cds.Integer"
+        },
+        "minZoomLevel": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.departmentforvaluehelp": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.departmentforvaluehelp1": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "postalcode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usrcntexpiry": {
+      "kind": "entity",
+      "@readonly": true,
+      "elements": {
+        "adminType": {
+          "@title": "adminType",
+          "key": true,
+          "type": "cds.String"
+        },
+        "usercount": {
+          "@title": "usercount",
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.activeusers": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.inactiveusers": {
+      "kind": "entity",
+      "elements": {
+        "adminType": {
+          "type": "cds.String"
+        },
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.deptusers": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "deptType": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usrthirty": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "adminType": {
+          "type": "cds.String"
+        },
+        "deptType": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectassets": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Steel": {
+          "type": "cds.String"
+        },
+        "pipe": {
+          "type": "cds.Integer"
+        },
+        "pipes": {
+          "type": "cds.Integer"
+        },
+        "welding": {
+          "type": "cds.Integer"
+        },
+        "reducer": {
+          "type": "cds.Integer"
+        },
+        "reducers": {
+          "type": "cds.Integer"
+        },
+        "elbow": {
+          "type": "cds.Integer"
+        },
+        "elbows": {
+          "type": "cds.Integer"
+        },
+        "cap": {
+          "type": "cds.Integer"
+        },
+        "caps": {
+          "type": "cds.Integer"
+        },
+        "tee": {
+          "type": "cds.Integer"
+        },
+        "tees": {
+          "type": "cds.Integer"
+        },
+        "cng": {
+          "type": "cds.Integer"
+        },
+        "citygas": {
+          "type": "cds.Integer"
+        },
+        "regulator": {
+          "type": "cds.Integer"
+        },
+        "bends": {
+          "type": "cds.Integer"
+        },
+        "cptest": {
+          "type": "cds.Integer"
+        },
+        "cpanode": {
+          "type": "cds.Integer"
+        },
+        "commercialMeter": {
+          "type": "cds.Integer"
+        },
+        "coupler": {
+          "type": "cds.Integer"
+        },
+        "DRS": {
+          "type": "cds.Integer"
+        },
+        "MRS": {
+          "type": "cds.Integer"
+        },
+        "PEvalve": {
+          "type": "cds.Integer"
+        },
+        "saddle": {
+          "type": "cds.Integer"
+        },
+        "ServiceRegulator": {
+          "type": "cds.Integer"
+        },
+        "TransitionFitting": {
+          "type": "cds.Integer"
+        },
+        "EquipmentType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.pipes": {
+      "kind": "entity",
+      "elements": {
+        "PipeNo": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projects": {
+      "kind": "entity",
+      "elements": {
+        "departmentId": {
+          "type": "cds.UUID"
+        },
+        "networkComprise": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "estimatedStartDate": {
+          "type": "cds.Timestamp"
+        },
+        "estimatedEndDate": {
+          "type": "cds.Timestamp"
+        },
+        "shortname": {
+          "type": "cds.String"
+        },
+        "Steel": {
+          "type": "cds.Association",
+          "target": "agp.Steel",
+          "keys": []
+        },
+        "serviceRegulator": {
+          "type": "cds.Integer"
+        },
+        "transitionFitting": {
+          "type": "cds.Integer"
+        },
+        "tee": {
+          "type": "cds.Integer"
+        },
+        "saddle": {
+          "type": "cds.Integer"
+        },
+        "reducer": {
+          "type": "cds.Integer"
+        },
+        "pipe": {
+          "type": "cds.Integer"
+        },
+        "peValve": {
+          "type": "cds.Integer"
+        },
+        "mrs": {
+          "type": "cds.Integer"
+        },
+        "marker": {
+          "type": "cds.Integer"
+        },
+        "endCap": {
+          "type": "cds.Integer"
+        },
+        "drs": {
+          "type": "cds.Integer"
+        },
+        "coupler": {
+          "type": "cds.Integer"
+        },
+        "commercialMeters": {
+          "type": "cds.Integer"
+        },
+        "coil": {
+          "type": "cds.Integer"
+        },
+        "elbow": {
+          "type": "cds.Integer"
+        },
+        "ndtagency": {
+          "type": "cds.String"
+        },
+        "pipediameter": {
+          "type": "cds.String"
+        },
+        "efmachineserialnumber": {
+          "type": "cds.String"
+        },
+        "projectarea": {
+          "type": "cds.String"
+        },
+        "chargearea": {
+          "type": "cds.String"
+        },
+        "grade": {
+          "type": "cds.String"
+        },
+        "ffd": {
+          "type": "cds.String"
+        },
+        "ponumber": {
+          "type": "cds.String"
+        },
+        "reportUpdates": {
+          "type": "cds.Boolean"
+        },
+        "sequenceId": {
+          "type": "cds.String"
+        },
+        "pressure": {
+          "type": "cds.String"
+        },
+        "referenceproject": {
+          "type": "cds.String"
+        },
+        "projectlength": {
+          "type": "cds.Integer"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "geojson": {
+          "type": "cds.String"
+        },
+        "chainagefrom": {
+          "type": "cds.String"
+        },
+        "chainageto": {
+          "type": "cds.String"
+        },
+        "contractorno": {
+          "type": "cds.String"
+        },
+        "pmcno": {
+          "type": "cds.String"
+        },
+        "clientno": {
+          "type": "cds.String"
+        },
+        "workInstruction": {
+          "type": "cds.String"
+        },
+        "isAllowMap": {
+          "type": "cds.Boolean"
+        },
+        "assigned": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "assignedGroupadmin": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "assignedFormsz": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "assignedUsers": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "createdBy": {
+          "type": "cds.String"
+        },
+        "statusOfTheTask": {
+          "type": "cds.String"
+        },
+        "workflowStatus": {
+          "type": "cds.String"
+        },
+        "workflowAssignedBy": {
+          "type": "cds.Association",
+          "target": "agp.WorkflowAssignedBy",
+          "keys": []
+        },
+        "workflowName": {
+          "type": "cds.String"
+        },
+        "workFlowAssignedTo": {
+          "type": "cds.String"
+        },
+        "workAssignmentLevel": {
+          "type": "cds.Integer"
+        },
+        "IsReassign": {
+          "type": "cds.Boolean"
+        },
+        "Date": {
+          "type": "cds.Timestamp"
+        },
+        "Comments": {
+          "type": "cds.String"
+        },
+        "formzCategory": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "isPrepopAttached": {
+          "type": "cds.Boolean"
+        },
+        "taskType": {
+          "type": "cds.Boolean"
+        },
+        "projectID": {
+          "type": "cds.String"
+        },
+        "users": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.user",
+          "keys": []
+        },
+        "lastDataReqTime": {
+          "type": "cds.DateTime"
+        },
+        "endDate": {
+          "type": "cds.Timestamp"
+        },
+        "startDate": {
+          "type": "cds.Timestamp"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "isClosed": {
+          "type": "cds.Boolean"
+        },
+        "createdTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "startingDate": {
+          "type": "cds.String"
+        },
+        "endingDate": {
+          "type": "cds.String"
+        },
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "Estimated_Start_Date_End_Date": {
+          "type": "cds.String"
+        },
+        "Actual_Start_Date_End_Date": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Steel": {
+      "kind": "entity",
+      "elements": {
+        "Bend": {
+          "type": "cds.Integer"
+        },
+        "Cap": {
+          "type": "cds.Integer"
+        },
+        "Valve": {
+          "type": "cds.Integer"
+        },
+        "Elbow": {
+          "type": "cds.Integer"
+        },
+        "Reducer": {
+          "type": "cds.Integer"
+        },
+        "Tee": {
+          "type": "cds.Integer"
+        },
+        "Pipe": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.pmcno": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.clientno": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.contractorno": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.user": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.WorkflowAssignedBy": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "type": "cds.UUID"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetspipe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.pipes",
+          "keys": [
+            {
+              "ref": [
+                "PipeNo"
+              ]
+            }
+          ]
+        },
+        "PipeNo": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "CoatingNo": {
+          "type": "cds.String"
+        },
+        "ASLno": {
+          "type": "cds.String"
+        },
+        "HeatNo": {
+          "type": "cds.String"
+        },
+        "TypeofCoating": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "Grade": {
+          "type": "cds.String"
+        },
+        "Remarks": {
+          "type": "cds.String"
+        },
+        "Length": {
+          "type": "cds.Decimal"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "geoData": {
+          "type": "cds.String"
+        },
+        "upstreamWeld": {
+          "type": "cds.String"
+        },
+        "downstreamWeld": {
+          "type": "cds.String"
+        },
+        "pipeReference": {
+          "type": "cds.String"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "Stringing": {
+          "type": "cds.String"
+        },
+        "isSplit": {
+          "type": "cds.Boolean"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "lastUpdatedBy": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "BendDetails": {
+          "type": "cds.String"
+        },
+        "DGPSLevel": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetspipesmdpe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "CoilNumberBatchNumber": {
+          "type": "cds.String"
+        },
+        "PipeLength": {
+          "type": "cds.Integer"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetselbowsmdpe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetselbow": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "KM": {
+          "type": "cds.Double"
+        },
+        "Length": {
+          "type": "cds.Int32"
+        },
+        "UniqueId": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.Date"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "downstreamWeld": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "CoatingNumber": {
+          "type": "cds.String"
+        },
+        "ConnectionType": {
+          "type": "cds.String"
+        },
+        "DateManufactured": {
+          "type": "cds.DateTime"
+        },
+        "ElbowNo": {
+          "type": "cds.String"
+        },
+        "HeatNo": {
+          "type": "cds.String"
+        },
+        "SystemType": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscap": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Length": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "downstreamWeld": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "CapNo": {
+          "type": "cds.String"
+        },
+        "ConnectionType": {
+          "type": "cds.String"
+        },
+        "DateManufactured": {
+          "type": "cds.DateTime"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "UniqueId": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscapsmdpe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsweldings": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "KM": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "Comments": {
+          "type": "cds.String"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "Signature": {
+          "type": "cds.String"
+        },
+        "Remarks": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "weldCondition": {
+          "type": "cds.String"
+        },
+        "upstreamFormId": {
+          "type": "cds.String"
+        },
+        "downstreamFormId": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "latestApprovalDate": {
+          "type": "cds.DateTime"
+        },
+        "RTRepair": {
+          "type": "cds.Boolean"
+        },
+        "Radiography1": {
+          "type": "cds.String"
+        },
+        "lastUpdatedBy": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "CapPass": {
+          "type": "cds.String"
+        },
+        "ElectrodeUsed": {
+          "type": "cds.String"
+        },
+        "FillerPass": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "HotPass": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "PipeNo1": {
+          "type": "cds.String"
+        },
+        "PipeNo2": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "RootPass": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "WeldDate": {
+          "type": "cds.DateTime"
+        },
+        "WeldFitupInspection": {
+          "type": "cds.String"
+        },
+        "WeldJointNumber": {
+          "type": "cds.String"
+        },
+        "WeldType": {
+          "type": "cds.String"
+        },
+        "WelderId": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "PreHeatTemperatureInCelsius": {
+          "type": "cds.String"
+        },
+        "VisualInspection": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetstee": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "Type": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "upstreamWeld": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "BatchNo": {
+          "type": "cds.String"
+        },
+        "CoatingNumber": {
+          "type": "cds.String"
+        },
+        "ConnectionType": {
+          "type": "cds.String"
+        },
+        "DateManufactured": {
+          "type": "cds.DateTime"
+        },
+        "HeatNo": {
+          "type": "cds.String"
+        },
+        "Length": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "StringingReportNo": {
+          "type": "cds.String"
+        },
+        "TeeNo": {
+          "type": "cds.String"
+        },
+        "UniqueId": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscng": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Category": {
+          "type": "cds.String"
+        },
+        "CompressionCapacity": {
+          "type": "cds.String"
+        },
+        "CompressorMake": {
+          "type": "cds.String"
+        },
+        "DateofCommissioning": {
+          "type": "cds.DateTime"
+        },
+        "DispenserMake": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "NoofCompressors": {
+          "type": "cds.String"
+        },
+        "NoofDispensers": {
+          "type": "cds.String"
+        },
+        "OMC": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "Type": {
+          "type": "cds.String"
+        },
+        "connectionType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "upstreamWeld": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscitygas": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Capacity": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "latestApprovalDate": {
+          "type": "cds.DateTime"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscptest": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "DateInstalled": {
+          "type": "cds.String"
+        },
+        "LocationDescription": {
+          "type": "cds.String"
+        },
+        "Number": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "Readings": {
+          "type": "cds.String"
+        },
+        "Remarks": {
+          "type": "cds.String"
+        },
+        "Type": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscpanode": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "CathodicSection": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "NumberofAnodeBed": {
+          "type": "cds.String"
+        },
+        "Position": {
+          "type": "cds.String"
+        },
+        "Remarks": {
+          "type": "cds.String"
+        },
+        "Weight": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsbends": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "BendNumber": {
+          "type": "cds.String"
+        },
+        "CoatingNumber": {
+          "type": "cds.String"
+        },
+        "DateInstalled": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.String"
+        },
+        "HeatNo": {
+          "type": "cds.String"
+        },
+        "Length": {
+          "type": "cds.String"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "UniqueId": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsreducer": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "BatchNo": {
+          "type": "cds.String"
+        },
+        "DateInstalled": {
+          "type": "cds.String"
+        },
+        "Length": {
+          "type": "cds.Integer"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Material": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "ReducerNumber": {
+          "type": "cds.String"
+        },
+        "Size": {
+          "type": "cds.String"
+        },
+        "StringingDate": {
+          "type": "cds.DateTime"
+        },
+        "StringingReportNo": {
+          "type": "cds.String"
+        },
+        "Type": {
+          "type": "cds.String"
+        },
+        "UniqueId": {
+          "type": "cds.String"
+        },
+        "WallThickness": {
+          "type": "cds.Integer"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsreducersmdpe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Size": {
+          "type": "cds.String"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsregulator": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "BatchNumberLotNo": {
+          "type": "cds.String"
+        },
+        "Capacity": {
+          "type": "cds.String"
+        },
+        "DataLoggerMake": {
+          "type": "cds.String"
+        },
+        "DRSMake": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "FilterMake": {
+          "type": "cds.String"
+        },
+        "FilterType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "Installationdate": {
+          "type": "cds.DateTime"
+        },
+        "lastUpdatedDate": {
+          "type": "cds.DateTime"
+        },
+        "latestApprovalDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "Placementlocation": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "QAQCStatus": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "type": "cds.String"
+        },
+        "serverUniqueId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "submittedTime": {
+          "type": "cds.DateTime"
+        },
+        "uniqueId": {
+          "type": "cds.String"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscommercialmeter": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetscoupler": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsdrs": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsmrs": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetspevalve": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetssaddle": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetstransitionfitting": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsserviceregulator": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "SerialNumber": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectsassetsteesmdpe": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "Size": {
+          "type": "cds.String"
+        },
+        "Angle": {
+          "type": "cds.Integer"
+        },
+        "AssetId": {
+          "type": "cds.String"
+        },
+        "Barcode": {
+          "type": "cds.String"
+        },
+        "BatchNoLotNo": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.Integer"
+        },
+        "createdDateTime": {
+          "type": "cds.DateTime"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Diameter": {
+          "type": "cds.Integer"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "lastConsumedDate": {
+          "type": "cds.DateTime"
+        },
+        "Manufacturer": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "Quantity": {
+          "type": "cds.Integer"
+        },
+        "Status": {
+          "type": "cds.String"
+        },
+        "vendorId": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        },
+        "assignedDate": {
+          "type": "cds.DateTime"
+        },
+        "Photo": {
+          "type": "cds.String"
+        },
+        "Video": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DepartmentStores": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "Name": {
+          "type": "cds.String"
+        },
+        "items": {
+          "type": "cds.String"
+        },
+        "Total": {
+          "type": "cds.String"
+        },
+        "TotalQuantity": {
+          "type": "cds.String"
+        },
+        "TotalLength": {
+          "type": "cds.String"
+        },
+        "RemainingLength": {
+          "type": "cds.String"
+        },
+        "ConsumedLength": {
+          "type": "cds.String"
+        },
+        "ConsumedQuantity": {
+          "type": "cds.String"
+        },
+        "RemainingQuantity": {
+          "type": "cds.String"
+        },
+        "secondPipeNo": {
+          "type": "cds.String"
+        },
+        "firstPipeLength": {
+          "type": "cds.String"
+        },
+        "firstPipeNo": {
+          "type": "cds.String"
+        },
+        "secondPipeLength": {
+          "type": "cds.String"
+        },
+        "PipeNo": {
+          "type": "cds.String"
+        },
+        "PipeNos": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "PipeLength": {
+          "type": "cds.String"
+        },
+        "operation": {
+          "type": "cds.String"
+        },
+        "pipeReference": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "updatedPipes": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "Pipes": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "assetName": {
+          "type": "cds.String"
+        },
+        "ids": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "totalCount": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FieldUserF4HelpUsername": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departments": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FieldUserF4HelpName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departments": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.equipmentType": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "listItem": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.coordinates": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "startpoint": {
+          "type": "cds.String"
+        },
+        "endpoint": {
+          "type": "cds.String"
+        },
+        "geoTagType": {
+          "type": "cds.String"
+        },
+        "intermediates": {
+          "type": "cds.String"
+        },
+        "icon": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "totalCount": {
+          "type": "cds.Int32"
+        },
+        "minLat": {
+          "type": "cds.Double"
+        },
+        "minLng": {
+          "type": "cds.Double"
+        },
+        "maxLat": {
+          "type": "cds.Double"
+        },
+        "maxLng": {
+          "type": "cds.Double"
+        },
+        "swLat": {
+          "type": "cds.Double"
+        },
+        "swLng": {
+          "type": "cds.Double"
+        },
+        "neLat": {
+          "type": "cds.Double"
+        },
+        "neLng": {
+          "type": "cds.Double"
+        }
+      }
+    },
+    "agp.coordinatess": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "startpoint": {
+          "type": "cds.String"
+        },
+        "endpoint": {
+          "type": "cds.String"
+        },
+        "geoTagType": {
+          "type": "cds.String"
+        },
+        "intermediates": {
+          "type": "cds.String"
+        },
+        "icon": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "totalCount": {
+          "type": "cds.Int32"
+        },
+        "minLat": {
+          "type": "cds.Double"
+        },
+        "minLng": {
+          "type": "cds.Double"
+        },
+        "maxLat": {
+          "type": "cds.Double"
+        },
+        "maxLng": {
+          "type": "cds.Double"
+        },
+        "swLat": {
+          "type": "cds.Double"
+        },
+        "swLng": {
+          "type": "cds.Double"
+        },
+        "neLat": {
+          "type": "cds.Double"
+        },
+        "neLng": {
+          "type": "cds.Double"
+        },
+        "top": {
+          "type": "cds.Integer"
+        },
+        "skip": {
+          "type": "cds.Integer"
+        },
+        "count": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.coordinatesss": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "startpoint": {
+          "type": "cds.String"
+        },
+        "endpoint": {
+          "type": "cds.String"
+        },
+        "geoTagType": {
+          "type": "cds.String"
+        },
+        "intermediates": {
+          "type": "cds.String"
+        },
+        "icon": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "totalCount": {
+          "type": "cds.Int32"
+        },
+        "minLat": {
+          "type": "cds.Double"
+        },
+        "minLng": {
+          "type": "cds.Double"
+        },
+        "maxLat": {
+          "type": "cds.Double"
+        },
+        "maxLng": {
+          "type": "cds.Double"
+        },
+        "swLat": {
+          "type": "cds.Double"
+        },
+        "swLng": {
+          "type": "cds.Double"
+        },
+        "neLat": {
+          "type": "cds.Double"
+        },
+        "neLng": {
+          "type": "cds.Double"
+        },
+        "top": {
+          "type": "cds.Integer"
+        },
+        "skip": {
+          "type": "cds.Integer"
+        },
+        "count": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "agp.mapdata": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FieldUserF4HelpCreatedBy": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "createdBy": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Welder": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "welderId": {
+          "type": "cds.String"
+        },
+        "QualifiedIn": {
+          "type": "cds.String"
+        },
+        "displayName": {
+          "type": "cds.String"
+        },
+        "image": {
+          "type": "cds.String"
+        },
+        "img": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DisplayName": {
+      "kind": "entity",
+      "elements": {
+        "welderName": {
+          "type": "cds.String"
+        },
+        "welderId": {
+          "type": "cds.String"
+        },
+        "qualifiedWpsNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usrassign": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "userName": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "isAssigned": {
+          "type": "cds.Boolean"
+        },
+        "data": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.users",
+          "keys": []
+        }
+      }
+    },
+    "agp.users": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "isAssigned": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "agp.changeexternaluserpassword": {
+      "kind": "entity",
+      "elements": {
+        "newPassword": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelPipeStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "pipeNo": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "aslNo": {
+          "type": "cds.String"
+        },
+        "typeOfCoating": {
+          "type": "cds.String"
+        },
+        "wallThickness": {
+          "type": "cds.String"
+        },
+        "length": {
+          "type": "cds.Double"
+        },
+        "heatNo": {
+          "type": "cds.String"
+        },
+        "coatingNo": {
+          "type": "cds.String"
+        },
+        "diameter": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelElbowStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "elbowNo": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "diameter": {
+          "type": "cds.String"
+        },
+        "length": {
+          "type": "cds.String"
+        },
+        "coatingNo": {
+          "type": "cds.String"
+        },
+        "heatNo": {
+          "type": "cds.String"
+        },
+        "systemType": {
+          "type": "cds.String"
+        },
+        "material": {
+          "type": "cds.String"
+        },
+        "connectionType": {
+          "type": "cds.String"
+        },
+        "dateManufactured": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelCapStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "capNo": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "diameter": {
+          "type": "cds.String"
+        },
+        "material": {
+          "type": "cds.String"
+        },
+        "connectionType": {
+          "type": "cds.String"
+        },
+        "dateManufactured": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelTeeStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "teeNo": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "batchNo": {
+          "type": "cds.String"
+        },
+        "wallThickness": {
+          "type": "cds.String"
+        },
+        "diameter": {
+          "type": "cds.String"
+        },
+        "length": {
+          "type": "cds.String"
+        },
+        "coatingNo": {
+          "type": "cds.String"
+        },
+        "heatNo": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "dateManufactured": {
+          "type": "cds.String"
+        },
+        "connectionType": {
+          "type": "cds.String"
+        },
+        "material": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelReducerStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "batchNo": {
+          "type": "cds.Int32"
+        },
+        "length": {
+          "type": "cds.Int32"
+        },
+        "wallThickness": {
+          "type": "cds.Int32"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "material": {
+          "type": "cds.String"
+        },
+        "reducerNumber": {
+          "type": "cds.String"
+        },
+        "size": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelBendStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "bendNumber": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "wallThickness": {
+          "type": "cds.String"
+        },
+        "diameter": {
+          "type": "cds.String"
+        },
+        "length": {
+          "type": "cds.String"
+        },
+        "coatingNumber": {
+          "type": "cds.String"
+        },
+        "heatNo": {
+          "type": "cds.String"
+        },
+        "angle": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.SteelValveStores": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        },
+        "id": {
+          "type": "cds.String"
+        },
+        "barcode": {
+          "type": "cds.String"
+        },
+        "manufacturer": {
+          "type": "cds.String"
+        },
+        "quantity": {
+          "type": "cds.Int32"
+        },
+        "consumedQuantity": {
+          "type": "cds.Int32"
+        },
+        "batchNo": {
+          "type": "cds.Int32"
+        },
+        "length": {
+          "type": "cds.Int32"
+        },
+        "wallThickness": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "pressure": {
+          "type": "cds.String"
+        },
+        "material": {
+          "type": "cds.String"
+        },
+        "assetId": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "slNo": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.projectInsights": {
+      "kind": "entity",
+      "elements": {
+        "deptInsights": {
+          "type": "cds.String"
+        },
+        "projectWiseDelay": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.qualityInsights": {
+      "kind": "entity",
+      "elements": {
+        "weldwiseActivity": {
+          "type": "cds.String"
+        },
+        "lengthWise": {
+          "type": "cds.String"
+        },
+        "MdpeActivity": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.qualityInsightsCustomer": {
+      "kind": "entity",
+      "elements": {
+        "total": {
+          "type": "cds.Int32"
+        },
+        "validated": {
+          "type": "cds.Int32"
+        },
+        "revalidated": {
+          "type": "cds.Int32"
+        },
+        "rejected": {
+          "type": "cds.Int32"
+        },
+        "pending": {
+          "type": "cds.Int32"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.assetDataSubmission": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "Status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "operation": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "items": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "agp.inventoryInsights": {
+      "kind": "entity",
+      "elements": {
+        "steelData": {
+          "type": "cds.String"
+        },
+        "mdpeData": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "Vendor": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getOverallProjectInsights": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.redFlagRule": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "form": {
+          "type": "cds.String"
+        },
+        "createdDateTime": {
+          "type": "cds.Timestamp"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "isActive": {
+          "type": "cds.Boolean"
+        },
+        "isDeleted": {
+          "type": "cds.Boolean"
+        },
+        "lastModifiedDate": {
+          "type": "cds.Timestamp"
+        },
+        "operation": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "value": {
+          "type": "cds.String"
+        },
+        "widgetId": {
+          "type": "cds.String"
+        },
+        "widgetName": {
+          "type": "cds.String"
+        },
+        "compareType": {
+          "type": "cds.String"
+        },
+        "multiValue": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "compareWidgetId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DepartmentDisplay": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "department": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.departmentType",
+          "keys": []
+        },
+        "userType": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.userType",
+          "keys": []
+        }
+      }
+    },
+    "agp.departmentType": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "postalcode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.departProjectDetails": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getAllProjects": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.userType": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.dynamicdropdownforassets": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "tableName": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "asset": {
+          "type": "cds.String"
+        },
+        "field": {
+          "type": "cds.String"
+        },
+        "assetDetails": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "property": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ReleasePipe": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "errorMsg": {
+          "type": "cds.String"
+        },
+        "steelPipeId": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "comments": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.GetVendorsAndAdmins": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "UserType": {
+          "type": "cds.Integer"
+        },
+        "AdminType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "vendors": {
+          "type": "cds.String"
+        },
+        "admin": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.activityDataSubmission": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "submittedBy": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "operation": {
+          "type": "cds.String"
+        },
+        "imageUrl": {
+          "type": "cds.LargeString"
+        },
+        "videoUrl": {
+          "type": "cds.LargeString"
+        },
+        "recordId": {
+          "type": "cds.String"
+        },
+        "redFlags": {
+          "items": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "agp.UserAttributes": {
+      "kind": "entity",
+      "elements": {
+        "appId": {
+          "type": "cds.String"
+        },
+        "description": {
+          "type": "cds.String"
+        },
+        "icon": {
+          "type": "cds.String"
+        },
+        "UserName": {
+          "type": "cds.String"
+        },
+        "expanded": {
+          "type": "cds.Boolean"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "email": {
+          "type": "cds.String"
+        },
+        "phone": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "role": {
+          "type": "cds.String"
+        },
+        "imageurl": {
+          "type": "cds.String"
+        },
+        "roles": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "signurl": {
+          "type": "cds.String"
+        },
+        "vendor": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.ExcelDownload": {
+      "kind": "entity",
+      "elements": {
+        "formid": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "columns": {
+          "type": "cds.String"
+        },
+        "records": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "placeOfRecord": {
+          "type": "cds.String"
+        },
+        "assignmentId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "fromdate": {
+          "type": "cds.String"
+        },
+        "todate": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "downloadformat": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "sendTo": {
+          "type": "cds.String"
+        },
+        "sendCC": {
+          "type": "cds.String"
+        },
+        "taskName": {
+          "type": "cds.String"
+        },
+        "taskid": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Downloadtemplates": {
+      "kind": "entity",
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "assetType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.downloadProjectStore": {
+      "kind": "entity",
+      "elements": {
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.Int16"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.downloadStoreData": {
+      "kind": "entity",
+      "elements": {
+        "formId": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "columns": {
+          "type": "cds.String"
+        },
+        "records": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "placeOfRecord": {
+          "type": "cds.String"
+        },
+        "assignmentId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "fromdate": {
+          "type": "cds.String"
+        },
+        "todate": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "downloadformat": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        },
+        "userType": {
+          "type": "cds.Int16"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "fileName": {
+          "type": "cds.String"
+        },
+        "downloadTime": {
+          "type": "cds.String"
+        },
+        "size": {
+          "type": "cds.Integer64"
+        }
+      }
+    },
+    "agp.generatePdf": {
+      "kind": "entity",
+      "elements": {
+        "formid": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "columns": {
+          "type": "cds.String"
+        },
+        "records": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "placeOfRecord": {
+          "type": "cds.String"
+        },
+        "assignmentId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "fromdate": {
+          "type": "cds.String"
+        },
+        "todate": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "downloadformat": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "taskName": {
+          "type": "cds.String"
+        },
+        "taskid": {
+          "type": "cds.String"
+        },
+        "sendTo": {
+          "type": "cds.String"
+        },
+        "sendCC": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FormArrowData": {
+      "kind": "entity",
+      "elements": {
+        "longitude": {
+          "type": "cds.Double"
+        },
+        "latitude": {
+          "type": "cds.Double"
+        },
+        "accuracy": {
+          "type": "cds.Double"
+        },
+        "uniquevalue": {
+          "type": "cds.String"
+        },
+        "assets": {
+          "type": "cds.String"
+        },
+        "equipType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "createdAt": {
+          "@default": "NOW",
+          "type": "cds.DateTime"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        },
+        "depthCapture": {
+          "type": "cds.Double"
+        }
+      }
+    },
+    "agp.FormArrowDataEdit": {
+      "kind": "entity",
+      "elements": {
+        "longitude": {
+          "type": "cds.Double"
+        },
+        "latitude": {
+          "type": "cds.Double"
+        },
+        "accuracy": {
+          "type": "cds.Double"
+        },
+        "uniquevalue": {
+          "type": "cds.String"
+        },
+        "assets": {
+          "type": "cds.String"
+        },
+        "equipType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "createdAt": {
+          "@default": "NOW",
+          "type": "cds.DateTime"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        },
+        "depthCapture": {
+          "type": "cds.Double"
+        }
+      }
+    },
+    "agp.offsetFormArrowData": {
+      "kind": "entity",
+      "elements": {
+        "longitude": {
+          "type": "cds.Double"
+        },
+        "latitude": {
+          "type": "cds.Double"
+        },
+        "accuracy": {
+          "type": "cds.Double"
+        },
+        "uniquevalue": {
+          "type": "cds.String"
+        },
+        "assets": {
+          "type": "cds.String"
+        },
+        "equipType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "createdAt": {
+          "@default": "NOW",
+          "type": "cds.DateTime"
+        },
+        "geoTagType": {
+          "type": "cds.String"
+        },
+        "distance": {
+          "type": "cds.Integer"
+        },
+        "trueBearing": {
+          "type": "cds.Double"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        },
+        "depthCapture": {
+          "type": "cds.Double"
+        }
+      }
+    },
+    "agp.offsetFormArrowDataEdit": {
+      "kind": "entity",
+      "elements": {
+        "longitude": {
+          "type": "cds.Double"
+        },
+        "latitude": {
+          "type": "cds.Double"
+        },
+        "accuracy": {
+          "type": "cds.Double"
+        },
+        "uniquevalue": {
+          "type": "cds.String"
+        },
+        "assets": {
+          "type": "cds.String"
+        },
+        "equipType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "createdAt": {
+          "@default": "NOW",
+          "type": "cds.DateTime"
+        },
+        "geoTagType": {
+          "type": "cds.String"
+        },
+        "distance": {
+          "type": "cds.Integer"
+        },
+        "trueBearing": {
+          "type": "cds.Double"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        },
+        "depthCapture": {
+          "type": "cds.Double"
+        }
+      }
+    },
+    "agp.downloadProjectsData": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "stringifiedSkeletonData": {
+          "type": "cds.String"
+        },
+        "hasMore": {
+          "type": "cds.String"
+        },
+        "page": {
+          "type": "cds.Integer"
+        },
+        "pageSize": {
+          "type": "cds.Integer"
+        },
+        "UserName": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.OfflineAPIDownload": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "stringifiedSkeletonData": {
+          "type": "cds.String"
+        },
+        "hasMore": {
+          "type": "cds.String"
+        },
+        "page": {
+          "type": "cds.Integer"
+        },
+        "pageSize": {
+          "type": "cds.Integer"
+        },
+        "UserName": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.OfflineAPISync": {
+      "kind": "entity",
+      "elements": {
+        "projectName": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "type": {
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "stringifiedSkeletonData": {
+          "type": "cds.String"
+        },
+        "hasMore": {
+          "type": "cds.String"
+        },
+        "page": {
+          "type": "cds.Integer"
+        },
+        "pageSize": {
+          "type": "cds.Integer"
+        },
+        "UserName": {
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.uploadFile": {
+      "kind": "entity",
+      "elements": {
+        "insertedRows": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "base64": {
+          "type": "cds.String"
+        },
+        "VendorName": {
+          "type": "cds.String"
+        },
+        "storeUserName": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Int16"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        },
+        "departmentId": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "error": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.StoresAssetsRecord": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.AssetsRecord": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int16"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.LargeString"
+        },
+        "formId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.StoresRecordDelete": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "items": {
+            "type": "cds.String"
+          }
+        }
+      }
+    },
+    "agp.AssignProjectStore": {
+      "kind": "entity",
+      "elements": {
+        "projectID": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "status": {
+          "type": "cds.Int16"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usermanagementF4Username": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usermanagementF4FirstName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usermanagementF4Department": {
+      "kind": "entity",
+      "elements": {
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.usermanagementF4AdminType": {
+      "kind": "entity",
+      "elements": {
+        "adminType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorF4Username": {
+      "kind": "entity",
+      "elements": {
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.StoreUserName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.UserManagementName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.DepartmentValueHelp": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "postalcode": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.FieldUserName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "username": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorF4FirstName": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorF4Department": {
+      "kind": "entity",
+      "elements": {
+        "departmentName": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.administratorF4AdminType": {
+      "kind": "entity",
+      "elements": {
+        "adminType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.userCounts": {
+      "kind": "entity",
+      "@readonly": true,
+      "elements": {
+        "roles": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "departments": {
+          "type": "cds.String"
+        },
+        "totalRoles": {
+          "type": "cds.Int32"
+        },
+        "totalDepartments": {
+          "type": "cds.Int32"
+        },
+        "filterType": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.AppSettings": {
+      "kind": "entity",
+      "elements": {
+        "settings": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.notifications": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.resetPassword": {
+      "kind": "entity",
+      "elements": {
+        "email": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.profiling": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "collectionName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getProjectCompletion": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getGADelayedProjects": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getOverallDelayedProjects": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.profilingData": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "collectionName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getWeldwiseQuality": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        },
+        "dateRange": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getlengthWiseActivity": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        },
+        "dateRange": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getMDPELengthWiseActivity": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        },
+        "dateRange": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getoverAllCustomersData": {
+      "kind": "entity",
+      "elements": {
+        "status": {
+          "type": "cds.Int32"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectIds": {
+          "type": "cds.String"
+        },
+        "dateRange": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getOverallInventory": {
+      "kind": "entity",
+      "elements": {
+        "deptId": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "StoreType": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Int32"
+        }
+      }
+    },
+    "agp.X": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.Y": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.WeldDelete": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "id": {
+          "key": true,
+          "type": "cds.LargeString"
+        }
+      }
+    },
+    "agp.WeldEditLogs": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.String"
+        },
+        "recordId": {
+          "type": "cds.LargeString"
+        }
+      }
+    },
+    "agp.tagRefData": {
+      "kind": "entity",
+      "elements": {
+        "ref1lon": {
+          "type": "cds.Double"
+        },
+        "ref1lat": {
+          "type": "cds.Double"
+        },
+        "ref2lon": {
+          "type": "cds.Double"
+        },
+        "ref2lat": {
+          "type": "cds.Double"
+        },
+        "ref3lon": {
+          "type": "cds.Double"
+        },
+        "ref3lat": {
+          "type": "cds.Double"
+        },
+        "ref1source": {
+          "type": "cds.String"
+        },
+        "ref2source": {
+          "type": "cds.String"
+        },
+        "ref3source": {
+          "type": "cds.String"
+        },
+        "uniquevalue": {
+          "type": "cds.String"
+        },
+        "assets": {
+          "type": "cds.String"
+        },
+        "equipType": {
+          "type": "cds.String"
+        },
+        "projectName": {
+          "type": "cds.String"
+        },
+        "formName": {
+          "type": "cds.String"
+        },
+        "createdAt": {
+          "@default": "NOW",
+          "type": "cds.DateTime"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "success": {
+          "type": "cds.Boolean"
+        }
+      }
+    },
+    "agp.viewReferences": {
+      "kind": "entity",
+      "elements": {
+        "recordid": {
+          "type": "cds.String"
+        },
+        "data": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.inputText": {
+      "kind": "entity",
+      "elements": {
+        "data": {
+          "type": "cds.String"
+        },
+        "text": {
+          "type": "cds.String"
+        },
+        "uuid": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.outputResponse": {
+      "kind": "entity",
+      "elements": {
+        "uuid": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.exportDataForAllProjects": {
+      "kind": "entity",
+      "elements": {
+        "fromDate": {
+          "type": "cds.String"
+        },
+        "toDate": {
+          "type": "cds.String"
+        },
+        "isFullExport": {
+          "type": "cds.Boolean"
+        },
+        "userType": {
+          "type": "cds.Integer"
+        },
+        "exportType": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "selectProjectIds": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "agp.ProjectId",
+          "on": [
+            {
+              "ref": [
+                "selectProjectIds",
+                "parent"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "isScheduler": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": false
+          }
+        }
+      }
+    },
+    "agp.exportDataScheduler": {
+      "kind": "entity",
+      "elements": {
+        "fromDate": {
+          "type": "cds.String"
+        },
+        "toDate": {
+          "type": "cds.String"
+        },
+        "isFullExport": {
+          "type": "cds.Boolean"
+        },
+        "userType": {
+          "type": "cds.Integer"
+        },
+        "exportType": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "projectId": {
+          "type": "cds.String"
+        },
+        "status": {
+          "type": "cds.Integer"
+        },
+        "message": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "items": {
+            "type": "cds.String"
+          }
+        },
+        "isScheduler": {
+          "type": "cds.Boolean",
+          "default": {
+            "val": true
+          }
+        }
+      }
+    },
+    "agp.ProjectId": {
+      "kind": "entity",
+      "elements": {
+        "projectId": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "parent": {
+          "type": "cds.Association",
+          "target": "agp.exportDataForAllProjects",
+          "keys": []
+        }
+      }
+    },
+    "agp.getForms": {
+      "kind": "entity",
+      "elements": {
+        "name": {
+          "type": "cds.String"
+        },
+        "objectType": {
+          "type": "cds.String"
+        },
+        "formId": {
+          "key": true,
+          "type": "cds.String"
+        }
+      }
+    },
+    "agp.getProjects": {
+      "kind": "entity",
+      "elements": {
+        "projectID": {
+          "key": true,
+          "type": "cds.String"
+        },
+        "equipmentType": {
+          "type": "cds.String"
+        },
+        "startDate": {
+          "type": "cds.Timestamp"
+        },
+        "endDate": {
+          "type": "cds.Timestamp"
+        },
+        "name": {
+          "type": "cds.String"
+        },
+        "shortname": {
+          "type": "cds.String"
+        },
+        "projectType": {
+          "type": "cds.String"
+        },
+        "departmentName": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "UserService": {
+      "@source": "srv/user-service.cds",
+      "kind": "service"
+    },
+    "UserService.resetPassword": {
+      "kind": "action",
+      "@path": "reset",
+      "params": {
+        "emailID": {
+          "type": "cds.String"
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v4.9.8",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

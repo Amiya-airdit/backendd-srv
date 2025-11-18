@@ -1,0 +1,3018 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="agp" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="Departments" EntityType="agp.Departments"/>
+        <EntitySet Name="ActivityLog" EntityType="agp.ActivityLog"/>
+        <EntitySet Name="POC" EntityType="agp.POC"/>
+        <EntitySet Name="xyz" EntityType="agp.xyz"/>
+        <EntitySet Name="DocumentUploads" EntityType="agp.DocumentUploads"/>
+        <EntitySet Name="getAllContractor" EntityType="agp.getAllContractor"/>
+        <EntitySet Name="getAllVendors" EntityType="agp.getAllVendors"/>
+        <EntitySet Name="getAllClient" EntityType="agp.getAllClient"/>
+        <EntitySet Name="getAllPMC" EntityType="agp.getAllPMC"/>
+        <EntitySet Name="FieldUser" EntityType="agp.FieldUser"/>
+        <EntitySet Name="DeviceData" EntityType="agp.DeviceData"/>
+        <EntitySet Name="deviceLogin" EntityType="agp.deviceLogin"/>
+        <EntitySet Name="DeviceLogOut" EntityType="agp.DeviceLogOut"/>
+        <EntitySet Name="DeviceActivity" EntityType="agp.DeviceActivity"/>
+        <EntitySet Name="BTPUser" EntityType="agp.BTPUser"/>
+        <EntitySet Name="ProjectAssetsRecords" EntityType="agp.ProjectAssetsRecords"/>
+        <EntitySet Name="RecordData" EntityType="agp.RecordData"/>
+        <EntitySet Name="getCoordinates" EntityType="agp.getCoordinates"/>
+        <EntitySet Name="ProjectActivitiesRecords" EntityType="agp.ProjectActivitiesRecords"/>
+        <EntitySet Name="ProjectAssetsComponents" EntityType="agp.ProjectAssetsComponents"/>
+        <EntitySet Name="ProjectActivityComponents" EntityType="agp.ProjectActivityComponents"/>
+        <EntitySet Name="ProjectActivityRecords" EntityType="agp.ProjectActivityRecords"/>
+        <EntitySet Name="QCWorkflows" EntityType="agp.QCWorkflows"/>
+        <EntitySet Name="QCDashboard" EntityType="agp.QCDashboard"/>
+        <EntitySet Name="Stores" EntityType="agp.Stores"/>
+        <EntitySet Name="getPipes" EntityType="agp.getPipes"/>
+        <EntitySet Name="vendors" EntityType="agp.vendors"/>
+        <EntitySet Name="StoreUser" EntityType="agp.StoreUser"/>
+        <EntitySet Name="Groups" EntityType="agp.Groups"/>
+        <EntitySet Name="Assets" EntityType="agp.Assets"/>
+        <EntitySet Name="activity" EntityType="agp.activity"/>
+        <EntitySet Name="activityAssetPreview" EntityType="agp.activityAssetPreview"/>
+        <EntitySet Name="ActivityFieldDetails" EntityType="agp.ActivityFieldDetails">
+          <NavigationPropertyBinding Path="displayField" Target="DisplayField"/>
+          <NavigationPropertyBinding Path="locationField" Target="DisplayField"/>
+        </EntitySet>
+        <EntitySet Name="AssetFieldDetails" EntityType="agp.AssetFieldDetails">
+          <NavigationPropertyBinding Path="displayField" Target="DisplayField"/>
+          <NavigationPropertyBinding Path="locationField" Target="DisplayField"/>
+        </EntitySet>
+        <EntitySet Name="DisplayField" EntityType="agp.DisplayField"/>
+        <EntitySet Name="administrators" EntityType="agp.administrators"/>
+        <EntitySet Name="UserManagement" EntityType="agp.UserManagement"/>
+        <EntitySet Name="administratorsUsernameF4Help" EntityType="agp.administratorsUsernameF4Help"/>
+        <EntitySet Name="administratorsStatusF4Help" EntityType="agp.administratorsStatusF4Help"/>
+        <EntitySet Name="userTypes" EntityType="agp.userTypes"/>
+        <EntitySet Name="allusertype" EntityType="agp.allusertype"/>
+        <EntitySet Name="adminusertype" EntityType="agp.adminusertype"/>
+        <EntitySet Name="deptName" EntityType="agp.deptName"/>
+        <EntitySet Name="usrcnt" EntityType="agp.usrcnt"/>
+        <EntitySet Name="usrcntdept" EntityType="agp.usrcntdept"/>
+        <EntitySet Name="mobileassets" EntityType="agp.mobileassets"/>
+        <EntitySet Name="departmentforvaluehelp" EntityType="agp.departmentforvaluehelp"/>
+        <EntitySet Name="departmentforvaluehelp1" EntityType="agp.departmentforvaluehelp1"/>
+        <EntitySet Name="usrcntexpiry" EntityType="agp.usrcntexpiry"/>
+        <EntitySet Name="activeusers" EntityType="agp.activeusers"/>
+        <EntitySet Name="inactiveusers" EntityType="agp.inactiveusers"/>
+        <EntitySet Name="deptusers" EntityType="agp.deptusers"/>
+        <EntitySet Name="usrthirty" EntityType="agp.usrthirty"/>
+        <EntitySet Name="projectassets" EntityType="agp.projectassets"/>
+        <EntitySet Name="pipes" EntityType="agp.pipes"/>
+        <EntitySet Name="projects" EntityType="agp.projects">
+          <NavigationPropertyBinding Path="Steel" Target="Steel"/>
+          <NavigationPropertyBinding Path="workflowAssignedBy" Target="WorkflowAssignedBy"/>
+          <NavigationPropertyBinding Path="users" Target="user"/>
+        </EntitySet>
+        <EntitySet Name="Steel" EntityType="agp.Steel"/>
+        <EntitySet Name="pmcno" EntityType="agp.pmcno"/>
+        <EntitySet Name="clientno" EntityType="agp.clientno"/>
+        <EntitySet Name="contractorno" EntityType="agp.contractorno"/>
+        <EntitySet Name="user" EntityType="agp.user"/>
+        <EntitySet Name="WorkflowAssignedBy" EntityType="agp.WorkflowAssignedBy"/>
+        <EntitySet Name="projectsassetspipe" EntityType="agp.projectsassetspipe">
+          <NavigationPropertyBinding Path="displayName" Target="pipes"/>
+        </EntitySet>
+        <EntitySet Name="projectsassetspipesmdpe" EntityType="agp.projectsassetspipesmdpe"/>
+        <EntitySet Name="projectsassetselbowsmdpe" EntityType="agp.projectsassetselbowsmdpe"/>
+        <EntitySet Name="projectsassetselbow" EntityType="agp.projectsassetselbow"/>
+        <EntitySet Name="projectsassetscap" EntityType="agp.projectsassetscap"/>
+        <EntitySet Name="projectsassetscapsmdpe" EntityType="agp.projectsassetscapsmdpe"/>
+        <EntitySet Name="projectsassetsweldings" EntityType="agp.projectsassetsweldings"/>
+        <EntitySet Name="projectsassetstee" EntityType="agp.projectsassetstee"/>
+        <EntitySet Name="projectsassetscng" EntityType="agp.projectsassetscng"/>
+        <EntitySet Name="projectsassetscitygas" EntityType="agp.projectsassetscitygas"/>
+        <EntitySet Name="projectsassetscptest" EntityType="agp.projectsassetscptest"/>
+        <EntitySet Name="projectsassetscpanode" EntityType="agp.projectsassetscpanode"/>
+        <EntitySet Name="projectsassetsbends" EntityType="agp.projectsassetsbends"/>
+        <EntitySet Name="projectsassetsreducer" EntityType="agp.projectsassetsreducer"/>
+        <EntitySet Name="projectsassetsreducersmdpe" EntityType="agp.projectsassetsreducersmdpe"/>
+        <EntitySet Name="projectsassetsregulator" EntityType="agp.projectsassetsregulator"/>
+        <EntitySet Name="projectsassetscommercialmeter" EntityType="agp.projectsassetscommercialmeter"/>
+        <EntitySet Name="projectsassetscoupler" EntityType="agp.projectsassetscoupler"/>
+        <EntitySet Name="projectsassetsdrs" EntityType="agp.projectsassetsdrs"/>
+        <EntitySet Name="projectsassetsmrs" EntityType="agp.projectsassetsmrs"/>
+        <EntitySet Name="projectsassetspevalve" EntityType="agp.projectsassetspevalve"/>
+        <EntitySet Name="projectsassetssaddle" EntityType="agp.projectsassetssaddle"/>
+        <EntitySet Name="projectsassetstransitionfitting" EntityType="agp.projectsassetstransitionfitting"/>
+        <EntitySet Name="projectsassetsserviceregulator" EntityType="agp.projectsassetsserviceregulator"/>
+        <EntitySet Name="projectsassetsteesmdpe" EntityType="agp.projectsassetsteesmdpe"/>
+        <EntitySet Name="DepartmentStores" EntityType="agp.DepartmentStores"/>
+        <EntitySet Name="FieldUserF4HelpUsername" EntityType="agp.FieldUserF4HelpUsername"/>
+        <EntitySet Name="FieldUserF4HelpName" EntityType="agp.FieldUserF4HelpName"/>
+        <EntitySet Name="equipmentType" EntityType="agp.equipmentType"/>
+        <EntitySet Name="coordinates" EntityType="agp.coordinates"/>
+        <EntitySet Name="coordinatess" EntityType="agp.coordinatess"/>
+        <EntitySet Name="coordinatesss" EntityType="agp.coordinatesss"/>
+        <EntitySet Name="mapdata" EntityType="agp.mapdata"/>
+        <EntitySet Name="FieldUserF4HelpCreatedBy" EntityType="agp.FieldUserF4HelpCreatedBy"/>
+        <EntitySet Name="Welder" EntityType="agp.Welder"/>
+        <EntitySet Name="DisplayName" EntityType="agp.DisplayName"/>
+        <EntitySet Name="usrassign" EntityType="agp.usrassign">
+          <NavigationPropertyBinding Path="data" Target="users"/>
+        </EntitySet>
+        <EntitySet Name="users" EntityType="agp.users"/>
+        <EntitySet Name="changeexternaluserpassword" EntityType="agp.changeexternaluserpassword"/>
+        <EntitySet Name="SteelPipeStores" EntityType="agp.SteelPipeStores"/>
+        <EntitySet Name="SteelElbowStores" EntityType="agp.SteelElbowStores"/>
+        <EntitySet Name="SteelCapStores" EntityType="agp.SteelCapStores"/>
+        <EntitySet Name="SteelTeeStores" EntityType="agp.SteelTeeStores"/>
+        <EntitySet Name="SteelReducerStores" EntityType="agp.SteelReducerStores"/>
+        <EntitySet Name="SteelBendStores" EntityType="agp.SteelBendStores"/>
+        <EntitySet Name="SteelValveStores" EntityType="agp.SteelValveStores"/>
+        <EntitySet Name="projectInsights" EntityType="agp.projectInsights"/>
+        <EntitySet Name="qualityInsights" EntityType="agp.qualityInsights"/>
+        <EntitySet Name="qualityInsightsCustomer" EntityType="agp.qualityInsightsCustomer"/>
+        <EntitySet Name="assetDataSubmission" EntityType="agp.assetDataSubmission"/>
+        <EntitySet Name="inventoryInsights" EntityType="agp.inventoryInsights"/>
+        <EntitySet Name="getOverallProjectInsights" EntityType="agp.getOverallProjectInsights"/>
+        <EntitySet Name="redFlagRule" EntityType="agp.redFlagRule"/>
+        <EntitySet Name="DepartmentDisplay" EntityType="agp.DepartmentDisplay">
+          <NavigationPropertyBinding Path="department" Target="departmentType"/>
+          <NavigationPropertyBinding Path="userType" Target="userType"/>
+        </EntitySet>
+        <EntitySet Name="departmentType" EntityType="agp.departmentType"/>
+        <EntitySet Name="departProjectDetails" EntityType="agp.departProjectDetails"/>
+        <EntitySet Name="getAllProjects" EntityType="agp.getAllProjects"/>
+        <EntitySet Name="userType" EntityType="agp.userType"/>
+        <EntitySet Name="dynamicdropdownforassets" EntityType="agp.dynamicdropdownforassets"/>
+        <EntitySet Name="ReleasePipe" EntityType="agp.ReleasePipe"/>
+        <EntitySet Name="GetVendorsAndAdmins" EntityType="agp.GetVendorsAndAdmins"/>
+        <EntitySet Name="activityDataSubmission" EntityType="agp.activityDataSubmission"/>
+        <EntitySet Name="UserAttributes" EntityType="agp.UserAttributes"/>
+        <EntitySet Name="ExcelDownload" EntityType="agp.ExcelDownload"/>
+        <EntitySet Name="Downloadtemplates" EntityType="agp.Downloadtemplates"/>
+        <EntitySet Name="downloadProjectStore" EntityType="agp.downloadProjectStore"/>
+        <EntitySet Name="downloadStoreData" EntityType="agp.downloadStoreData"/>
+        <EntitySet Name="generatePdf" EntityType="agp.generatePdf"/>
+        <EntitySet Name="FormArrowData" EntityType="agp.FormArrowData"/>
+        <EntitySet Name="FormArrowDataEdit" EntityType="agp.FormArrowDataEdit"/>
+        <EntitySet Name="offsetFormArrowData" EntityType="agp.offsetFormArrowData"/>
+        <EntitySet Name="offsetFormArrowDataEdit" EntityType="agp.offsetFormArrowDataEdit"/>
+        <EntitySet Name="downloadProjectsData" EntityType="agp.downloadProjectsData"/>
+        <EntitySet Name="uploadFile" EntityType="agp.uploadFile"/>
+        <EntitySet Name="StoresAssetsRecord" EntityType="agp.StoresAssetsRecord"/>
+        <EntitySet Name="AssetsRecord" EntityType="agp.AssetsRecord"/>
+        <EntitySet Name="StoresRecordDelete" EntityType="agp.StoresRecordDelete"/>
+        <EntitySet Name="AssignProjectStore" EntityType="agp.AssignProjectStore"/>
+        <EntitySet Name="usermanagementF4Username" EntityType="agp.usermanagementF4Username"/>
+        <EntitySet Name="usermanagementF4FirstName" EntityType="agp.usermanagementF4FirstName"/>
+        <EntitySet Name="usermanagementF4Department" EntityType="agp.usermanagementF4Department"/>
+        <EntitySet Name="usermanagementF4AdminType" EntityType="agp.usermanagementF4AdminType"/>
+        <EntitySet Name="administratorF4Username" EntityType="agp.administratorF4Username"/>
+        <EntitySet Name="StoreUserName" EntityType="agp.StoreUserName"/>
+        <EntitySet Name="UserManagementName" EntityType="agp.UserManagementName"/>
+        <EntitySet Name="administratorName" EntityType="agp.administratorName"/>
+        <EntitySet Name="DepartmentValueHelp" EntityType="agp.DepartmentValueHelp"/>
+        <EntitySet Name="FieldUserName" EntityType="agp.FieldUserName"/>
+        <EntitySet Name="administratorF4FirstName" EntityType="agp.administratorF4FirstName"/>
+        <EntitySet Name="administratorF4Department" EntityType="agp.administratorF4Department"/>
+        <EntitySet Name="administratorF4AdminType" EntityType="agp.administratorF4AdminType"/>
+        <EntitySet Name="userCounts" EntityType="agp.userCounts"/>
+        <EntitySet Name="AppSettings" EntityType="agp.AppSettings"/>
+        <EntitySet Name="notifications" EntityType="agp.notifications"/>
+        <EntitySet Name="resetPassword" EntityType="agp.resetPassword"/>
+        <EntitySet Name="profiling" EntityType="agp.profiling"/>
+        <EntitySet Name="getProjectCompletion" EntityType="agp.getProjectCompletion"/>
+        <EntitySet Name="getGADelayedProjects" EntityType="agp.getGADelayedProjects"/>
+        <EntitySet Name="getOverallDelayedProjects" EntityType="agp.getOverallDelayedProjects"/>
+        <EntitySet Name="profilingData" EntityType="agp.profilingData"/>
+        <EntitySet Name="getWeldwiseQuality" EntityType="agp.getWeldwiseQuality"/>
+        <EntitySet Name="getlengthWiseActivity" EntityType="agp.getlengthWiseActivity"/>
+        <EntitySet Name="getMDPELengthWiseActivity" EntityType="agp.getMDPELengthWiseActivity"/>
+        <EntitySet Name="getoverAllCustomersData" EntityType="agp.getoverAllCustomersData"/>
+        <EntitySet Name="getOverallInventory" EntityType="agp.getOverallInventory"/>
+        <EntitySet Name="X" EntityType="agp.X"/>
+        <EntitySet Name="Y" EntityType="agp.Y"/>
+        <EntitySet Name="WeldDelete" EntityType="agp.WeldDelete"/>
+        <EntitySet Name="WeldEditLogs" EntityType="agp.WeldEditLogs"/>
+        <EntitySet Name="tagRefData" EntityType="agp.tagRefData"/>
+        <EntitySet Name="viewReferences" EntityType="agp.viewReferences"/>
+        <ActionImport Name="DocumentUpload" Action="agp.DocumentUpload"/>
+      </EntityContainer>
+      <EntityType Name="Departments">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="postalcode" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="createdDateTime" Type="Edm.Date"/>
+        <Property Name="isDeleted" Type="Edm.Boolean" DefaultValue="false"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="creationDate" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ActivityLog">
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="activity" Type="Edm.String"/>
+        <Property Name="adminname" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="timestamp" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="source" Type="Edm.String"/>
+        <Property Name="deviceUUID" Type="Edm.String"/>
+        <Property Name="deviceModel" Type="Edm.String"/>
+        <Property Name="taskId" Type="Edm.String"/>
+        <Property Name="taskName" Type="Edm.String"/>
+        <Property Name="version" Type="Edm.String"/>
+        <Property Name="formDescription" Type="Edm.String"/>
+        <Property Name="fromDate" Type="Edm.String"/>
+        <Property Name="toDate" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="POC">
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="xyz">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DocumentUploads">
+        <Key>
+          <PropertyRef Name="mainId"/>
+        </Key>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="types" Type="Edm.String"/>
+        <Property Name="allDoc" Type="Edm.Boolean"/>
+        <Property Name="asset" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="mainId" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="getAllContractor">
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="shortname" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getAllVendors">
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="shortname" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getAllClient">
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="shortname" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getAllPMC">
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="shortname" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FieldUser">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.Int32"/>
+        <Property Name="privilege" Type="Edm.String"/>
+        <Property Name="numberOfAttemptsWithWrongPassword" Type="Edm.Int32"/>
+        <Property Name="isAccountLocked" Type="Edm.Boolean"/>
+        <Property Name="adminRole" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="lastLoggedInTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="deviceDetails" Type="Edm.String"/>
+        <Property Name="isFirstLogin" Type="Edm.Boolean"/>
+        <Property Name="createdByMailID" Type="Edm.String"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="adminlist" Type="Edm.String"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="selectedGroupList" Type="Edm.String"/>
+        <Property Name="isUserLocatorActive" Type="Edm.Boolean"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="departments" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="password" Type="Edm.String"/>
+        <Property Name="accountLockedOn" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="lastname" Type="Edm.String"/>
+        <Property Name="creationDate" Type="Edm.String"/>
+        <Property Name="signurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DeviceData">
+        <Key>
+          <PropertyRef Name="UUID"/>
+          <PropertyRef Name="requestedUser"/>
+        </Key>
+        <Property Name="UUID" Type="Edm.String" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="appVersion" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="requestedUser" Type="Edm.String" Nullable="false"/>
+        <Property Name="lastUpdated" Type="Edm.DateTimeOffset"/>
+        <Property Name="deviceType" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="version" Type="Edm.String"/>
+        <Property Name="platform" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="MacAddress" Type="Edm.String"/>
+        <Property Name="Model" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="fcmKey" Type="Edm.String"/>
+        <Property Name="deviceModel" Type="Edm.String"/>
+        <Property Name="deviceUUID" Type="Edm.String"/>
+        <Property Name="source" Type="Edm.String"/>
+        <Property Name="activity" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="timestamp" Type="Edm.DateTimeOffset"/>
+      </EntityType>
+      <EntityType Name="deviceLogin">
+        <Property Name="appVersion" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="requestedUser" Type="Edm.String"/>
+        <Property Name="deviceType" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="version" Type="Edm.String"/>
+        <Property Name="platform" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="UUID" Type="Edm.String"/>
+        <Property Name="MacAddress" Type="Edm.String"/>
+        <Property Name="Model" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="fcmKey" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DeviceLogOut">
+        <Property Name="version" Type="Edm.String"/>
+        <Property Name="deviceModel" Type="Edm.String"/>
+        <Property Name="source" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="activity" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DeviceActivity">
+        <Key>
+          <PropertyRef Name="UUID"/>
+        </Key>
+        <Property Name="UUID" Type="Edm.String" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="requestedUser" Type="Edm.String"/>
+        <Property Name="lastUpdated" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="Model" Type="Edm.String"/>
+        <Property Name="timestamp" Type="Edm.DateTimeOffset"/>
+        <Property Name="fromDate" Type="Edm.String"/>
+        <Property Name="toDate" Type="Edm.String"/>
+        <Property Name="deviceModel" Type="Edm.String"/>
+        <Property Name="deviceUUID" Type="Edm.String"/>
+        <Property Name="source" Type="Edm.String"/>
+        <Property Name="activity" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="BTPUser">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="lastname" Type="Edm.String"/>
+        <Property Name="isActive" Type="Edm.Boolean"/>
+        <Property Name="userId" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="mailVerified" Type="Edm.Boolean"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="departments" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="fullname" Type="Edm.String"/>
+        <Property Name="signurl" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="ProjectAssetsRecords">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="asset" Type="Edm.String"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="formDetails" Type="Edm.String"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="skeleton" Type="Edm.String"/>
+        <Property Name="insertResult" Type="Edm.String"/>
+        <Property Name="updateResult" Type="Edm.String"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+        <Property Name="isGeoDataAvailableForForm" Type="Edm.Boolean"/>
+        <Property Name="totalCount" Type="Edm.String"/>
+        <Property Name="QcStatus" Type="Edm.String"/>
+        <Property Name="geoFilter" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="RecordData">
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="skeletonData" Type="Edm.String"/>
+        <Property Name="recordData" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getCoordinates">
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="coordinates" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ProjectActivitiesRecords">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="asset" Type="Edm.String"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="formDetails" Type="Edm.String"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="skeleton" Type="Edm.String"/>
+        <Property Name="insertResult" Type="Edm.String"/>
+        <Property Name="updateResult" Type="Edm.String"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ProjectAssetsComponents">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="objecttype" Type="Edm.String"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="formDetails" Type="Edm.String"/>
+        <Property Name="projectDetails" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ProjectActivityComponents">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="objecttype" Type="Edm.String"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="formDetails" Type="Edm.String"/>
+        <Property Name="projectDetails" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ProjectActivityRecords">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="asset" Type="Edm.String"/>
+        <Property Name="details" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="formDetails" Type="Edm.String"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="skeleton" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="isGeoDataAvailableForForm" Type="Edm.Boolean"/>
+        <Property Name="totalCount" Type="Edm.String"/>
+        <Property Name="QcStatus" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="QCWorkflows">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="reviewer" Type="Edm.String"/>
+        <Property Name="comments" Type="Edm.String"/>
+        <Property Name="signurl" Type="Edm.String"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="engineerRectificationSteps" Type="Edm.Boolean"/>
+        <Property Name="qualityRejection" Type="Edm.Boolean"/>
+        <Property Name="dataRejection" Type="Edm.Boolean"/>
+        <Property Name="reviewedDate" Type="Edm.Date"/>
+        <Property Name="record" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="QCDashboard">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="AssetName" Type="Edm.String"/>
+        <Property Name="Approved" Type="Edm.String"/>
+        <Property Name="Revalidated" Type="Edm.String"/>
+        <Property Name="Rejected" Type="Edm.String"/>
+        <Property Name="Total" Type="Edm.String"/>
+        <Property Name="Pending" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Stores">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String"/>
+        <Property Name="items" Type="Edm.String"/>
+        <Property Name="Total" Type="Edm.String"/>
+        <Property Name="TotalQuantity" Type="Edm.String"/>
+        <Property Name="TotalLength" Type="Edm.String"/>
+        <Property Name="RemainingLength" Type="Edm.String"/>
+        <Property Name="ConsumedLength" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.String"/>
+        <Property Name="RemainingQuantity" Type="Edm.String"/>
+        <Property Name="secondPipeNo" Type="Edm.String"/>
+        <Property Name="firstPipeLength" Type="Edm.String"/>
+        <Property Name="firstPipeNo" Type="Edm.String"/>
+        <Property Name="secondPipeLength" Type="Edm.String"/>
+        <Property Name="PipeNo" Type="Edm.String"/>
+        <Property Name="PipeNos" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="PipeLength" Type="Edm.String"/>
+        <Property Name="operation" Type="Edm.String"/>
+        <Property Name="pipeReference" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="updatedPipes" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="Pipes" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="assetName" Type="Edm.String"/>
+        <Property Name="ids" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="releaseStatus" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getPipes">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="pipeReference" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="vendors">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="createdByEmailID" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="shortname" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="img" Type="Edm.String"/>
+        <Property Name="uniqueFields" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="StoreUser">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="vendors" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.Int32"/>
+        <Property Name="privilege" Type="Edm.String"/>
+        <Property Name="numberOfAttemptsWithWrongPassword" Type="Edm.Int32"/>
+        <Property Name="isAccountLocked" Type="Edm.Boolean"/>
+        <Property Name="adminRole" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.String"/>
+        <Property Name="lastLoggedInTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="deviceDetails" Type="Edm.String"/>
+        <Property Name="isFirstLogin" Type="Edm.Boolean"/>
+        <Property Name="createdByMailID" Type="Edm.String"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="adminlist" Type="Edm.String"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="selectedGroupList" Type="Edm.String"/>
+        <Property Name="isUserLocatorActive" Type="Edm.Boolean"/>
+        <Property Name="signurl" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="departments" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="email" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="lastname" Type="Edm.String"/>
+        <Property Name="password" Type="Edm.String"/>
+        <Property Name="accountLockedOn" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="creationDate" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="typeOfUser" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Groups">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="groupName" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="members" Type="Collection(agp.Member)" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="Assets">
+        <Key>
+          <PropertyRef Name="name"/>
+          <PropertyRef Name="objectType"/>
+        </Key>
+        <Property Name="id" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String" Nullable="false"/>
+        <Property Name="isMediaAvailable" Type="Edm.Boolean"/>
+        <Property Name="references" Type="Edm.String"/>
+        <Property Name="workInstruction" Type="Edm.String"/>
+        <Property Name="lastModifiedDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="lastModifiedBy" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="geoFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="isAllowMap" Type="Edm.Boolean"/>
+        <Property Name="mandatoryFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="dependentFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="allocatedcategories" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="allocatedDepartments" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="displayField" Type="Collection(agp.Assets_displayField)" Nullable="false"/>
+        <Property Name="templateoriginalName" Type="Edm.String"/>
+        <Property Name="locationField" Type="Collection(agp.Assets_locationField)" Nullable="false"/>
+        <Property Name="shareGroup" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="generatedIdForFileAttachment" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="formzCategory" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="allocatedUsers" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="alternativeMailid" Type="Edm.String"/>
+        <Property Name="category" Type="Edm.String"/>
+        <Property Name="isVisible" Type="Edm.Boolean"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="formType" Type="Edm.String"/>
+        <Property Name="version" Type="Edm.Int32"/>
+        <Property Name="isRuleDefined" Type="Edm.Boolean"/>
+        <Property Name="maxZoomLevel" Type="Edm.Int32"/>
+        <Property Name="minZoomLevel" Type="Edm.Int32"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="ownerMailId" Type="Edm.String"/>
+        <Property Name="ownerName" Type="Edm.String"/>
+        <Property Name="workInstructions" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="activity">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="id" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String"/>
+        <Property Name="dependentFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="allocatedDepartments" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="displayField" Type="Collection(agp.activity_displayField)" Nullable="false"/>
+        <Property Name="formzCategory" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="category" Type="Edm.String"/>
+        <Property Name="isVisible" Type="Edm.Boolean"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="formType" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="ownerMailId" Type="Edm.String"/>
+        <Property Name="ownerName" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="workInstructions" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="activityAssetPreview">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="label" Type="Edm.String"/>
+        <Property Name="isRequired" Type="Edm.Boolean"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="form" Type="Edm.String"/>
+        <Property Name="placeholder" Type="Edm.String"/>
+        <Property Name="size" Type="Edm.String"/>
+        <Property Name="defaultValue" Type="Edm.String"/>
+        <Property Name="minLength" Type="Edm.String"/>
+        <Property Name="maxLength" Type="Edm.String"/>
+        <Property Name="isUnderHeading" Type="Edm.String"/>
+        <Property Name="isDependentField" Type="Edm.Boolean"/>
+        <Property Name="disabled" Type="Edm.String"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="typeChange" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="position" Type="Edm.String"/>
+        <Property Name="isAllowMultiselection" Type="Edm.String"/>
+        <Property Name="tablename" Type="Edm.String"/>
+        <Property Name="options" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ActivityFieldDetails">
+        <Key>
+          <PropertyRef Name="formId"/>
+        </Key>
+        <Property Name="formId" Type="Edm.String" Nullable="false"/>
+        <Property Name="formData" Type="Edm.String"/>
+        <Property Name="skeletonData" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="isRuleDefined" Type="Edm.Boolean"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String"/>
+        <Property Name="isMediaAvailable" Type="Edm.Boolean"/>
+        <Property Name="references" Type="Edm.String"/>
+        <Property Name="workInstruction" Type="Edm.String"/>
+        <Property Name="lastModifiedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="lastModifiedBy" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="isAllowMap" Type="Edm.Boolean"/>
+        <Property Name="alternativeMailid" Type="Edm.String"/>
+        <Property Name="category" Type="Edm.String"/>
+        <Property Name="isVisible" Type="Edm.Boolean"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="formType" Type="Edm.String"/>
+        <Property Name="version" Type="Edm.Int32"/>
+        <Property Name="FormSkeleton" Type="Edm.String"/>
+        <Property Name="isWholeSkeleton" Type="Edm.Boolean"/>
+        <Property Name="isCreateNewForm" Type="Edm.Boolean"/>
+        <Property Name="formSkeletonLevelChanges" Type="Edm.String"/>
+        <Property Name="updatedData" Type="Edm.String"/>
+        <Property Name="dependentFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <NavigationProperty Name="displayField" Type="Collection(agp.DisplayField)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="newFormName" Type="Edm.String"/>
+        <NavigationProperty Name="locationField" Type="Collection(agp.DisplayField)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="ownerMailId" Type="Edm.String"/>
+        <Property Name="ownerName" Type="Edm.String"/>
+        <Property Name="workInstructions" Type="Edm.String"/>
+        <Property Name="assetType" Type="Edm.String"/>
+        <Property Name="formUpdate" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="AssetFieldDetails">
+        <Key>
+          <PropertyRef Name="formId"/>
+        </Key>
+        <Property Name="formId" Type="Edm.String" Nullable="false"/>
+        <Property Name="formData" Type="Edm.String"/>
+        <Property Name="skeletonData" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="isRuleDefined" Type="Edm.Boolean"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String"/>
+        <Property Name="isMediaAvailable" Type="Edm.Boolean"/>
+        <Property Name="references" Type="Edm.String"/>
+        <Property Name="workInstruction" Type="Edm.String"/>
+        <Property Name="lastModifiedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="lastModifiedBy" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="isAllowMap" Type="Edm.Boolean"/>
+        <Property Name="alternativeMailid" Type="Edm.String"/>
+        <Property Name="category" Type="Edm.String"/>
+        <Property Name="isVisible" Type="Edm.Boolean"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="formType" Type="Edm.String"/>
+        <Property Name="version" Type="Edm.Int32"/>
+        <Property Name="FormSkeleton" Type="Edm.String"/>
+        <Property Name="isWholeSkeleton" Type="Edm.Boolean"/>
+        <Property Name="isCreateNewForm" Type="Edm.Boolean"/>
+        <Property Name="formSkeletonLevelChanges" Type="Edm.String"/>
+        <Property Name="updatedData" Type="Edm.String"/>
+        <Property Name="dependentFields" Type="Collection(Edm.String)" Nullable="false"/>
+        <NavigationProperty Name="displayField" Type="Collection(agp.DisplayField)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="newFormName" Type="Edm.String"/>
+        <NavigationProperty Name="locationField" Type="Collection(agp.DisplayField)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="ownerMailId" Type="Edm.String"/>
+        <Property Name="ownerName" Type="Edm.String"/>
+        <Property Name="workInstructions" Type="Edm.String"/>
+        <Property Name="assetType" Type="Edm.String"/>
+        <Property Name="formUpdate" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DisplayField">
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+        <Property Name="label" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administrators">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="createdDateTime" Type="Edm.String"/>
+        <Property Name="lastname" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="departments" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="imagefilename" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="signurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="UserManagement">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="lastname" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="departments" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="createdByMailID" Type="Edm.String"/>
+        <Property Name="signature" Type="Edm.String"/>
+        <Property Name="vendors" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="administratorsUsernameF4Help">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="firstname" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administratorsStatusF4Help">
+        <Key>
+          <PropertyRef Name="status"/>
+        </Key>
+        <Property Name="status" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="userTypes">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="allusertype">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="adminusertype">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="deptName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usrcnt">
+        <Key>
+          <PropertyRef Name="adminType"/>
+        </Key>
+        <Property Name="adminType" Type="Edm.String" Nullable="false"/>
+        <Property Name="activeCount" Type="Edm.Int32"/>
+        <Property Name="inactiveCount" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="usrcntdept">
+        <Key>
+          <PropertyRef Name="deptType"/>
+        </Key>
+        <Property Name="deptType" Type="Edm.String" Nullable="false"/>
+        <Property Name="totalCount" Type="Edm.Int32"/>
+        <Property Name="usercount" Type="Edm.Int32"/>
+        <Property Name="users" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="mobileassets">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="UniqueId" Type="Edm.String" MaxLength="36"/>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="applicationType" Type="Edm.String"/>
+        <Property Name="objectType" Type="Edm.String"/>
+        <Property Name="isMediaAvailable" Type="Edm.Boolean"/>
+        <Property Name="references" Type="Edm.String"/>
+        <Property Name="workInstruction" Type="Edm.String"/>
+        <Property Name="lastModifiedDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="lastModifiedBy" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="geoFields" Type="Edm.String"/>
+        <Property Name="isAllowMap" Type="Edm.Boolean"/>
+        <Property Name="mandatoryFields" Type="Edm.String"/>
+        <Property Name="dependentFields" Type="Edm.String"/>
+        <Property Name="allocatedcategories" Type="Edm.String"/>
+        <Property Name="allocatedDepartments" Type="Edm.String"/>
+        <Property Name="displayField" Type="Edm.String"/>
+        <Property Name="templateoriginalName" Type="Edm.String"/>
+        <Property Name="locationField" Type="Edm.String"/>
+        <Property Name="shareGroup" Type="Edm.String"/>
+        <Property Name="generatedIdForFileAttachment" Type="Edm.String"/>
+        <Property Name="formzCategory" Type="Edm.String"/>
+        <Property Name="allocatedUsers" Type="Edm.String"/>
+        <Property Name="alternativeMailid" Type="Edm.String"/>
+        <Property Name="category" Type="Edm.String"/>
+        <Property Name="isVisible" Type="Edm.Boolean"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="createdTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="formType" Type="Edm.String"/>
+        <Property Name="version" Type="Edm.Int32"/>
+        <Property Name="isRuleDefined" Type="Edm.Boolean"/>
+        <Property Name="maxZoomLevel" Type="Edm.Int32"/>
+        <Property Name="minZoomLevel" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="departmentforvaluehelp">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="departmentforvaluehelp1">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="postalcode" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usrcntexpiry">
+        <Key>
+          <PropertyRef Name="adminType"/>
+        </Key>
+        <Property Name="adminType" Type="Edm.String" Nullable="false"/>
+        <Property Name="usercount" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="activeusers">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="inactiveusers">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="deptusers">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="deptType" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usrthirty">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="adminType" Type="Edm.String"/>
+        <Property Name="deptType" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectassets">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Steel" Type="Edm.String"/>
+        <Property Name="pipe" Type="Edm.Int32"/>
+        <Property Name="pipes" Type="Edm.Int32"/>
+        <Property Name="welding" Type="Edm.Int32"/>
+        <Property Name="reducer" Type="Edm.Int32"/>
+        <Property Name="reducers" Type="Edm.Int32"/>
+        <Property Name="elbow" Type="Edm.Int32"/>
+        <Property Name="elbows" Type="Edm.Int32"/>
+        <Property Name="cap" Type="Edm.Int32"/>
+        <Property Name="caps" Type="Edm.Int32"/>
+        <Property Name="tee" Type="Edm.Int32"/>
+        <Property Name="tees" Type="Edm.Int32"/>
+        <Property Name="cng" Type="Edm.Int32"/>
+        <Property Name="citygas" Type="Edm.Int32"/>
+        <Property Name="regulator" Type="Edm.Int32"/>
+        <Property Name="bends" Type="Edm.Int32"/>
+        <Property Name="cptest" Type="Edm.Int32"/>
+        <Property Name="cpanode" Type="Edm.Int32"/>
+        <Property Name="commercialMeter" Type="Edm.Int32"/>
+        <Property Name="coupler" Type="Edm.Int32"/>
+        <Property Name="DRS" Type="Edm.Int32"/>
+        <Property Name="MRS" Type="Edm.Int32"/>
+        <Property Name="PEvalve" Type="Edm.Int32"/>
+        <Property Name="saddle" Type="Edm.Int32"/>
+        <Property Name="ServiceRegulator" Type="Edm.Int32"/>
+        <Property Name="TransitionFitting" Type="Edm.Int32"/>
+        <Property Name="EquipmentType" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="pipes">
+        <Key>
+          <PropertyRef Name="PipeNo"/>
+        </Key>
+        <Property Name="PipeNo" Type="Edm.String" Nullable="false"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projects">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="departmentId" Type="Edm.Guid"/>
+        <Property Name="networkComprise" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="estimatedStartDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="estimatedEndDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="shortname" Type="Edm.String"/>
+        <NavigationProperty Name="Steel" Type="agp.Steel"/>
+        <Property Name="serviceRegulator" Type="Edm.Int32"/>
+        <Property Name="transitionFitting" Type="Edm.Int32"/>
+        <Property Name="tee" Type="Edm.Int32"/>
+        <Property Name="saddle" Type="Edm.Int32"/>
+        <Property Name="reducer" Type="Edm.Int32"/>
+        <Property Name="pipe" Type="Edm.Int32"/>
+        <Property Name="peValve" Type="Edm.Int32"/>
+        <Property Name="mrs" Type="Edm.Int32"/>
+        <Property Name="marker" Type="Edm.Int32"/>
+        <Property Name="endCap" Type="Edm.Int32"/>
+        <Property Name="drs" Type="Edm.Int32"/>
+        <Property Name="coupler" Type="Edm.Int32"/>
+        <Property Name="commercialMeters" Type="Edm.Int32"/>
+        <Property Name="coil" Type="Edm.Int32"/>
+        <Property Name="elbow" Type="Edm.Int32"/>
+        <Property Name="ndtagency" Type="Edm.String"/>
+        <Property Name="pipediameter" Type="Edm.String"/>
+        <Property Name="efmachineserialnumber" Type="Edm.String"/>
+        <Property Name="projectarea" Type="Edm.String"/>
+        <Property Name="chargearea" Type="Edm.String"/>
+        <Property Name="grade" Type="Edm.String"/>
+        <Property Name="ffd" Type="Edm.String"/>
+        <Property Name="ponumber" Type="Edm.String"/>
+        <Property Name="reportUpdates" Type="Edm.Boolean"/>
+        <Property Name="sequenceId" Type="Edm.String"/>
+        <Property Name="pressure" Type="Edm.String"/>
+        <Property Name="referenceproject" Type="Edm.String"/>
+        <Property Name="projectlength" Type="Edm.Int32"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="geojson" Type="Edm.String"/>
+        <Property Name="chainagefrom" Type="Edm.String"/>
+        <Property Name="chainageto" Type="Edm.String"/>
+        <Property Name="contractorno" Type="Edm.String"/>
+        <Property Name="pmcno" Type="Edm.String"/>
+        <Property Name="clientno" Type="Edm.String"/>
+        <Property Name="workInstruction" Type="Edm.String"/>
+        <Property Name="isAllowMap" Type="Edm.Boolean"/>
+        <Property Name="assigned" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="assignedGroupadmin" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="assignedFormsz" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="assignedUsers" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+        <Property Name="statusOfTheTask" Type="Edm.String"/>
+        <Property Name="workflowStatus" Type="Edm.String"/>
+        <NavigationProperty Name="workflowAssignedBy" Type="agp.WorkflowAssignedBy"/>
+        <Property Name="workflowName" Type="Edm.String"/>
+        <Property Name="workFlowAssignedTo" Type="Edm.String"/>
+        <Property Name="workAssignmentLevel" Type="Edm.Int32"/>
+        <Property Name="IsReassign" Type="Edm.Boolean"/>
+        <Property Name="Date" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="Comments" Type="Edm.String"/>
+        <Property Name="formzCategory" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="isPrepopAttached" Type="Edm.Boolean"/>
+        <Property Name="taskType" Type="Edm.Boolean"/>
+        <Property Name="projectID" Type="Edm.String"/>
+        <NavigationProperty Name="users" Type="Collection(agp.user)"/>
+        <Property Name="lastDataReqTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="endDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="startDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="isClosed" Type="Edm.Boolean"/>
+        <Property Name="createdTimestamp" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="startingDate" Type="Edm.String"/>
+        <Property Name="endingDate" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="Estimated_Start_Date_End_Date" Type="Edm.String"/>
+        <Property Name="Actual_Start_Date_End_Date" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Steel">
+        <Property Name="Bend" Type="Edm.Int32"/>
+        <Property Name="Cap" Type="Edm.Int32"/>
+        <Property Name="Valve" Type="Edm.Int32"/>
+        <Property Name="Elbow" Type="Edm.Int32"/>
+        <Property Name="Reducer" Type="Edm.Int32"/>
+        <Property Name="Tee" Type="Edm.Int32"/>
+        <Property Name="Pipe" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="pmcno">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="clientno">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="contractorno">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="user">
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="WorkflowAssignedBy">
+        <Property Name="id" Type="Edm.Guid"/>
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetspipe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="displayName" Type="Collection(agp.pipes)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="displayName_PipeNo" Type="Edm.String"/>
+        <Property Name="PipeNo" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="CoatingNo" Type="Edm.String"/>
+        <Property Name="ASLno" Type="Edm.String"/>
+        <Property Name="HeatNo" Type="Edm.String"/>
+        <Property Name="TypeofCoating" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="Grade" Type="Edm.String"/>
+        <Property Name="Remarks" Type="Edm.String"/>
+        <Property Name="Length" Type="Edm.Decimal" Scale="variable"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="geoData" Type="Edm.String"/>
+        <Property Name="upstreamWeld" Type="Edm.String"/>
+        <Property Name="downstreamWeld" Type="Edm.String"/>
+        <Property Name="pipeReference" Type="Edm.String"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="Stringing" Type="Edm.String"/>
+        <Property Name="isSplit" Type="Edm.Boolean"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="lastUpdatedBy" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="BendDetails" Type="Edm.String"/>
+        <Property Name="DGPSLevel" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetspipesmdpe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="CoilNumberBatchNumber" Type="Edm.String"/>
+        <Property Name="PipeLength" Type="Edm.Int32"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetselbowsmdpe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetselbow">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="KM" Type="Edm.Double"/>
+        <Property Name="Length" Type="Edm.Int32"/>
+        <Property Name="UniqueId" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.Date"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="downstreamWeld" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="CoatingNumber" Type="Edm.String"/>
+        <Property Name="ConnectionType" Type="Edm.String"/>
+        <Property Name="DateManufactured" Type="Edm.DateTimeOffset"/>
+        <Property Name="ElbowNo" Type="Edm.String"/>
+        <Property Name="HeatNo" Type="Edm.String"/>
+        <Property Name="SystemType" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscap">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Length" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="downstreamWeld" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="CapNo" Type="Edm.String"/>
+        <Property Name="ConnectionType" Type="Edm.String"/>
+        <Property Name="DateManufactured" Type="Edm.DateTimeOffset"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="UniqueId" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscapsmdpe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsweldings">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="KM" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="Comments" Type="Edm.String"/>
+        <Property Name="Name" Type="Edm.String"/>
+        <Property Name="Signature" Type="Edm.String"/>
+        <Property Name="Remarks" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="weldCondition" Type="Edm.String"/>
+        <Property Name="upstreamFormId" Type="Edm.String"/>
+        <Property Name="downstreamFormId" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="latestApprovalDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="RTRepair" Type="Edm.Boolean"/>
+        <Property Name="Radiography1" Type="Edm.String"/>
+        <Property Name="lastUpdatedBy" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="CapPass" Type="Edm.String"/>
+        <Property Name="ElectrodeUsed" Type="Edm.String"/>
+        <Property Name="FillerPass" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="HotPass" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="PipeNo1" Type="Edm.String"/>
+        <Property Name="PipeNo2" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="RootPass" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="WeldDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="WeldFitupInspection" Type="Edm.String"/>
+        <Property Name="WeldJointNumber" Type="Edm.String"/>
+        <Property Name="WeldType" Type="Edm.String"/>
+        <Property Name="WelderId" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="PreHeatTemperatureInCelsius" Type="Edm.String"/>
+        <Property Name="VisualInspection" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetstee">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="Type" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="upstreamWeld" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="BatchNo" Type="Edm.String"/>
+        <Property Name="CoatingNumber" Type="Edm.String"/>
+        <Property Name="ConnectionType" Type="Edm.String"/>
+        <Property Name="DateManufactured" Type="Edm.DateTimeOffset"/>
+        <Property Name="HeatNo" Type="Edm.String"/>
+        <Property Name="Length" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="StringingReportNo" Type="Edm.String"/>
+        <Property Name="TeeNo" Type="Edm.String"/>
+        <Property Name="UniqueId" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscng">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Category" Type="Edm.String"/>
+        <Property Name="CompressionCapacity" Type="Edm.String"/>
+        <Property Name="CompressorMake" Type="Edm.String"/>
+        <Property Name="DateofCommissioning" Type="Edm.DateTimeOffset"/>
+        <Property Name="DispenserMake" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="Name" Type="Edm.String"/>
+        <Property Name="NoofCompressors" Type="Edm.String"/>
+        <Property Name="NoofDispensers" Type="Edm.String"/>
+        <Property Name="OMC" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="Type" Type="Edm.String"/>
+        <Property Name="connectionType" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="upstreamWeld" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscitygas">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Capacity" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="Name" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="latestApprovalDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscptest">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="DateInstalled" Type="Edm.String"/>
+        <Property Name="LocationDescription" Type="Edm.String"/>
+        <Property Name="Number" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="Readings" Type="Edm.String"/>
+        <Property Name="Remarks" Type="Edm.String"/>
+        <Property Name="Type" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscpanode">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="CathodicSection" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="NumberofAnodeBed" Type="Edm.String"/>
+        <Property Name="Position" Type="Edm.String"/>
+        <Property Name="Remarks" Type="Edm.String"/>
+        <Property Name="Weight" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsbends">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="BendNumber" Type="Edm.String"/>
+        <Property Name="CoatingNumber" Type="Edm.String"/>
+        <Property Name="DateInstalled" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.String"/>
+        <Property Name="HeatNo" Type="Edm.String"/>
+        <Property Name="Length" Type="Edm.String"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="UniqueId" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsreducer">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="BatchNo" Type="Edm.String"/>
+        <Property Name="DateInstalled" Type="Edm.String"/>
+        <Property Name="Length" Type="Edm.Int32"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Material" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="ReducerNumber" Type="Edm.String"/>
+        <Property Name="Size" Type="Edm.String"/>
+        <Property Name="StringingDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="StringingReportNo" Type="Edm.String"/>
+        <Property Name="Type" Type="Edm.String"/>
+        <Property Name="UniqueId" Type="Edm.String"/>
+        <Property Name="WallThickness" Type="Edm.Int32"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsreducersmdpe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Size" Type="Edm.String"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsregulator">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="BatchNumberLotNo" Type="Edm.String"/>
+        <Property Name="Capacity" Type="Edm.String"/>
+        <Property Name="DataLoggerMake" Type="Edm.String"/>
+        <Property Name="DRSMake" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="FilterMake" Type="Edm.String"/>
+        <Property Name="FilterType" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="Installationdate" Type="Edm.DateTimeOffset"/>
+        <Property Name="lastUpdatedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="latestApprovalDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="Placementlocation" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="QAQCStatus" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Edm.String"/>
+        <Property Name="serverUniqueId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="submittedTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="uniqueId" Type="Edm.String"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscommercialmeter">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetscoupler">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsdrs">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsmrs">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetspevalve">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetssaddle">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetstransitionfitting">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsserviceregulator">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="SerialNumber" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectsassetsteesmdpe">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="Size" Type="Edm.String"/>
+        <Property Name="Angle" Type="Edm.Int32"/>
+        <Property Name="AssetId" Type="Edm.String"/>
+        <Property Name="Barcode" Type="Edm.String"/>
+        <Property Name="BatchNoLotNo" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.Int32"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Diameter" Type="Edm.Int32"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="lastConsumedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Manufacturer" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="Quantity" Type="Edm.Int32"/>
+        <Property Name="Status" Type="Edm.String"/>
+        <Property Name="vendorId" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+        <Property Name="assignedDate" Type="Edm.DateTimeOffset"/>
+        <Property Name="Photo" Type="Edm.String"/>
+        <Property Name="Video" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DepartmentStores">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String"/>
+        <Property Name="items" Type="Edm.String"/>
+        <Property Name="Total" Type="Edm.String"/>
+        <Property Name="TotalQuantity" Type="Edm.String"/>
+        <Property Name="TotalLength" Type="Edm.String"/>
+        <Property Name="RemainingLength" Type="Edm.String"/>
+        <Property Name="ConsumedLength" Type="Edm.String"/>
+        <Property Name="ConsumedQuantity" Type="Edm.String"/>
+        <Property Name="RemainingQuantity" Type="Edm.String"/>
+        <Property Name="secondPipeNo" Type="Edm.String"/>
+        <Property Name="firstPipeLength" Type="Edm.String"/>
+        <Property Name="firstPipeNo" Type="Edm.String"/>
+        <Property Name="secondPipeLength" Type="Edm.String"/>
+        <Property Name="PipeNo" Type="Edm.String"/>
+        <Property Name="PipeNos" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="PipeLength" Type="Edm.String"/>
+        <Property Name="operation" Type="Edm.String"/>
+        <Property Name="pipeReference" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="updatedPipes" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="Pipes" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="assetName" Type="Edm.String"/>
+        <Property Name="ids" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="totalCount" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FieldUserF4HelpUsername">
+        <Key>
+          <PropertyRef Name="username"/>
+        </Key>
+        <Property Name="username" Type="Edm.String" Nullable="false"/>
+        <Property Name="departments" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FieldUserF4HelpName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="departments" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="equipmentType">
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="listItem" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="coordinates">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="startpoint" Type="Edm.String"/>
+        <Property Name="endpoint" Type="Edm.String"/>
+        <Property Name="geoTagType" Type="Edm.String"/>
+        <Property Name="intermediates" Type="Edm.String"/>
+        <Property Name="icon" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="totalCount" Type="Edm.Int32"/>
+        <Property Name="minLat" Type="Edm.Double"/>
+        <Property Name="minLng" Type="Edm.Double"/>
+        <Property Name="maxLat" Type="Edm.Double"/>
+        <Property Name="maxLng" Type="Edm.Double"/>
+        <Property Name="swLat" Type="Edm.Double"/>
+        <Property Name="swLng" Type="Edm.Double"/>
+        <Property Name="neLat" Type="Edm.Double"/>
+        <Property Name="neLng" Type="Edm.Double"/>
+      </EntityType>
+      <EntityType Name="coordinatess">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="startpoint" Type="Edm.String"/>
+        <Property Name="endpoint" Type="Edm.String"/>
+        <Property Name="geoTagType" Type="Edm.String"/>
+        <Property Name="intermediates" Type="Edm.String"/>
+        <Property Name="icon" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="totalCount" Type="Edm.Int32"/>
+        <Property Name="minLat" Type="Edm.Double"/>
+        <Property Name="minLng" Type="Edm.Double"/>
+        <Property Name="maxLat" Type="Edm.Double"/>
+        <Property Name="maxLng" Type="Edm.Double"/>
+        <Property Name="swLat" Type="Edm.Double"/>
+        <Property Name="swLng" Type="Edm.Double"/>
+        <Property Name="neLat" Type="Edm.Double"/>
+        <Property Name="neLng" Type="Edm.Double"/>
+        <Property Name="top" Type="Edm.Int32"/>
+        <Property Name="skip" Type="Edm.Int32"/>
+        <Property Name="count" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="coordinatesss">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="startpoint" Type="Edm.String"/>
+        <Property Name="endpoint" Type="Edm.String"/>
+        <Property Name="geoTagType" Type="Edm.String"/>
+        <Property Name="intermediates" Type="Edm.String"/>
+        <Property Name="icon" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="totalCount" Type="Edm.Int32"/>
+        <Property Name="minLat" Type="Edm.Double"/>
+        <Property Name="minLng" Type="Edm.Double"/>
+        <Property Name="maxLat" Type="Edm.Double"/>
+        <Property Name="maxLng" Type="Edm.Double"/>
+        <Property Name="swLat" Type="Edm.Double"/>
+        <Property Name="swLng" Type="Edm.Double"/>
+        <Property Name="neLat" Type="Edm.Double"/>
+        <Property Name="neLng" Type="Edm.Double"/>
+        <Property Name="top" Type="Edm.Int32"/>
+        <Property Name="skip" Type="Edm.Int32"/>
+        <Property Name="count" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="mapdata">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FieldUserF4HelpCreatedBy">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="createdBy" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Welder">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="welderId" Type="Edm.String"/>
+        <Property Name="QualifiedIn" Type="Edm.String"/>
+        <Property Name="displayName" Type="Edm.String"/>
+        <Property Name="image" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DisplayName">
+        <Property Name="welderName" Type="Edm.String"/>
+        <Property Name="welderId" Type="Edm.String"/>
+        <Property Name="qualifiedWpsNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usrassign">
+        <Key>
+          <PropertyRef Name="projectName"/>
+        </Key>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String" Nullable="false"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="userName" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="isAssigned" Type="Edm.Boolean"/>
+        <NavigationProperty Name="data" Type="Collection(agp.users)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="users">
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="isAssigned" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="changeexternaluserpassword">
+        <Property Name="newPassword" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelPipeStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="pipeNo" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="aslNo" Type="Edm.String"/>
+        <Property Name="typeOfCoating" Type="Edm.String"/>
+        <Property Name="wallThickness" Type="Edm.String"/>
+        <Property Name="length" Type="Edm.Double"/>
+        <Property Name="heatNo" Type="Edm.String"/>
+        <Property Name="coatingNo" Type="Edm.String"/>
+        <Property Name="diameter" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelElbowStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="elbowNo" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="diameter" Type="Edm.String"/>
+        <Property Name="length" Type="Edm.String"/>
+        <Property Name="coatingNo" Type="Edm.String"/>
+        <Property Name="heatNo" Type="Edm.String"/>
+        <Property Name="systemType" Type="Edm.String"/>
+        <Property Name="material" Type="Edm.String"/>
+        <Property Name="connectionType" Type="Edm.String"/>
+        <Property Name="dateManufactured" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelCapStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="capNo" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="diameter" Type="Edm.String"/>
+        <Property Name="material" Type="Edm.String"/>
+        <Property Name="connectionType" Type="Edm.String"/>
+        <Property Name="dateManufactured" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelTeeStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="teeNo" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="batchNo" Type="Edm.String"/>
+        <Property Name="wallThickness" Type="Edm.String"/>
+        <Property Name="diameter" Type="Edm.String"/>
+        <Property Name="length" Type="Edm.String"/>
+        <Property Name="coatingNo" Type="Edm.String"/>
+        <Property Name="heatNo" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="dateManufactured" Type="Edm.String"/>
+        <Property Name="connectionType" Type="Edm.String"/>
+        <Property Name="material" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelReducerStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="batchNo" Type="Edm.Int32"/>
+        <Property Name="length" Type="Edm.Int32"/>
+        <Property Name="wallThickness" Type="Edm.Int32"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="material" Type="Edm.String"/>
+        <Property Name="reducerNumber" Type="Edm.String"/>
+        <Property Name="size" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelBendStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="bendNumber" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="wallThickness" Type="Edm.String"/>
+        <Property Name="diameter" Type="Edm.String"/>
+        <Property Name="length" Type="Edm.String"/>
+        <Property Name="coatingNumber" Type="Edm.String"/>
+        <Property Name="heatNo" Type="Edm.String"/>
+        <Property Name="angle" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="SteelValveStores">
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="vendor" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+        <Property Name="barcode" Type="Edm.String"/>
+        <Property Name="manufacturer" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+        <Property Name="consumedQuantity" Type="Edm.Int32"/>
+        <Property Name="batchNo" Type="Edm.Int32"/>
+        <Property Name="length" Type="Edm.Int32"/>
+        <Property Name="wallThickness" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="pressure" Type="Edm.String"/>
+        <Property Name="material" Type="Edm.String"/>
+        <Property Name="assetId" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="slNo" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="projectInsights">
+        <Key>
+          <PropertyRef Name="departmentName"/>
+        </Key>
+        <Property Name="deptInsights" Type="Edm.String"/>
+        <Property Name="projectWiseDelay" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="qualityInsights">
+        <Property Name="weldwiseActivity" Type="Edm.String"/>
+        <Property Name="lengthWise" Type="Edm.String"/>
+        <Property Name="MdpeActivity" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="qualityInsightsCustomer">
+        <Property Name="total" Type="Edm.Int32"/>
+        <Property Name="validated" Type="Edm.Int32"/>
+        <Property Name="revalidated" Type="Edm.Int32"/>
+        <Property Name="rejected" Type="Edm.Int32"/>
+        <Property Name="pending" Type="Edm.Int32"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="assetDataSubmission">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="Status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="operation" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Collection(Edm.String)" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="inventoryInsights">
+        <Property Name="steelData" Type="Edm.String"/>
+        <Property Name="mdpeData" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="Vendor" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getOverallProjectInsights">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="redFlagRule">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="form" Type="Edm.String"/>
+        <Property Name="createdDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="isActive" Type="Edm.Boolean"/>
+        <Property Name="isDeleted" Type="Edm.Boolean"/>
+        <Property Name="lastModifiedDate" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="operation" Type="Edm.String"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="value" Type="Edm.String"/>
+        <Property Name="widgetId" Type="Edm.String"/>
+        <Property Name="widgetName" Type="Edm.String"/>
+        <Property Name="compareType" Type="Edm.String"/>
+        <Property Name="multiValue" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="compareWidgetId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DepartmentDisplay">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <NavigationProperty Name="department" Type="Collection(agp.departmentType)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="userType" Type="Collection(agp.userType)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="departmentType">
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="postalcode" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="departProjectDetails">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getAllProjects">
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="userType">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="dynamicdropdownforassets">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="tableName" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="asset" Type="Edm.String"/>
+        <Property Name="field" Type="Edm.String"/>
+        <Property Name="assetDetails" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="property" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ReleasePipe">
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="errorMsg" Type="Edm.String"/>
+        <Property Name="steelPipeId" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="comments" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="GetVendorsAndAdmins">
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="UserType" Type="Edm.Int32"/>
+        <Property Name="AdminType" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="vendors" Type="Edm.String"/>
+        <Property Name="admin" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="activityDataSubmission">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="submittedBy" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="operation" Type="Edm.String"/>
+        <Property Name="imageUrl" Type="Edm.String"/>
+        <Property Name="videoUrl" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+        <Property Name="redFlags" Type="Collection(Edm.String)" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="UserAttributes">
+        <Property Name="appId" Type="Edm.String"/>
+        <Property Name="description" Type="Edm.String"/>
+        <Property Name="icon" Type="Edm.String"/>
+        <Property Name="UserName" Type="Edm.String"/>
+        <Property Name="expanded" Type="Edm.Boolean"/>
+        <Property Name="name" Type="Edm.String"/>
+        <Property Name="email" Type="Edm.String"/>
+        <Property Name="phone" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="role" Type="Edm.String"/>
+        <Property Name="imageurl" Type="Edm.String"/>
+        <Property Name="roles" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="signurl" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="ExcelDownload">
+        <Key>
+          <PropertyRef Name="formid"/>
+        </Key>
+        <Property Name="formid" Type="Edm.String" Nullable="false"/>
+        <Property Name="columns" Type="Edm.String"/>
+        <Property Name="records" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="placeOfRecord" Type="Edm.String"/>
+        <Property Name="assignmentId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="fromdate" Type="Edm.String"/>
+        <Property Name="todate" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="downloadformat" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="sendTo" Type="Edm.String"/>
+        <Property Name="sendCC" Type="Edm.String"/>
+        <Property Name="taskName" Type="Edm.String"/>
+        <Property Name="taskid" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Downloadtemplates">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="assetType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="downloadProjectStore">
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.Int16"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="downloadStoreData">
+        <Key>
+          <PropertyRef Name="formId"/>
+        </Key>
+        <Property Name="formId" Type="Edm.String" Nullable="false"/>
+        <Property Name="columns" Type="Edm.String"/>
+        <Property Name="records" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="placeOfRecord" Type="Edm.String"/>
+        <Property Name="assignmentId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="fromdate" Type="Edm.String"/>
+        <Property Name="todate" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="downloadformat" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="username" Type="Edm.String"/>
+        <Property Name="userType" Type="Edm.Int16"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="fileName" Type="Edm.String"/>
+        <Property Name="downloadTime" Type="Edm.String"/>
+        <Property Name="size" Type="Edm.Int64"/>
+      </EntityType>
+      <EntityType Name="generatePdf">
+        <Key>
+          <PropertyRef Name="formid"/>
+        </Key>
+        <Property Name="formid" Type="Edm.String" Nullable="false"/>
+        <Property Name="columns" Type="Edm.String"/>
+        <Property Name="records" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="placeOfRecord" Type="Edm.String"/>
+        <Property Name="assignmentId" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="fromdate" Type="Edm.String"/>
+        <Property Name="todate" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="projectId" Type="Edm.String"/>
+        <Property Name="downloadformat" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="taskName" Type="Edm.String"/>
+        <Property Name="taskid" Type="Edm.String"/>
+        <Property Name="sendTo" Type="Edm.String"/>
+        <Property Name="sendCC" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FormArrowData">
+        <Property Name="longitude" Type="Edm.Double"/>
+        <Property Name="latitude" Type="Edm.Double"/>
+        <Property Name="accuracy" Type="Edm.Double"/>
+        <Property Name="uniquevalue" Type="Edm.String"/>
+        <Property Name="assets" Type="Edm.String"/>
+        <Property Name="equipType" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+        <Property Name="depthCapture" Type="Edm.Double"/>
+      </EntityType>
+      <EntityType Name="FormArrowDataEdit">
+        <Property Name="longitude" Type="Edm.Double"/>
+        <Property Name="latitude" Type="Edm.Double"/>
+        <Property Name="accuracy" Type="Edm.Double"/>
+        <Property Name="uniquevalue" Type="Edm.String"/>
+        <Property Name="assets" Type="Edm.String"/>
+        <Property Name="equipType" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+        <Property Name="depthCapture" Type="Edm.Double"/>
+      </EntityType>
+      <EntityType Name="offsetFormArrowData">
+        <Property Name="longitude" Type="Edm.Double"/>
+        <Property Name="latitude" Type="Edm.Double"/>
+        <Property Name="accuracy" Type="Edm.Double"/>
+        <Property Name="uniquevalue" Type="Edm.String"/>
+        <Property Name="assets" Type="Edm.String"/>
+        <Property Name="equipType" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="geoTagType" Type="Edm.String"/>
+        <Property Name="distance" Type="Edm.Int32"/>
+        <Property Name="trueBearing" Type="Edm.Double"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+        <Property Name="depthCapture" Type="Edm.Double"/>
+      </EntityType>
+      <EntityType Name="offsetFormArrowDataEdit">
+        <Property Name="longitude" Type="Edm.Double"/>
+        <Property Name="latitude" Type="Edm.Double"/>
+        <Property Name="accuracy" Type="Edm.Double"/>
+        <Property Name="uniquevalue" Type="Edm.String"/>
+        <Property Name="assets" Type="Edm.String"/>
+        <Property Name="equipType" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="geoTagType" Type="Edm.String"/>
+        <Property Name="distance" Type="Edm.Int32"/>
+        <Property Name="trueBearing" Type="Edm.Double"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+        <Property Name="depthCapture" Type="Edm.Double"/>
+      </EntityType>
+      <EntityType Name="downloadProjectsData">
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="type" Type="Edm.String"/>
+        <Property Name="equipmentType" Type="Edm.String"/>
+        <Property Name="stringifiedSkeletonData" Type="Edm.String"/>
+        <Property Name="hasMore" Type="Edm.String"/>
+        <Property Name="page" Type="Edm.Int32"/>
+        <Property Name="pageSize" Type="Edm.Int32"/>
+        <Property Name="UserName" Type="Edm.String"/>
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="uploadFile">
+        <Property Name="insertedRows" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="base64" Type="Edm.String"/>
+        <Property Name="VendorName" Type="Edm.String"/>
+        <Property Name="storeUserName" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="departmentName" Type="Edm.String"/>
+        <Property Name="departmentId" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="error" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="StoresAssetsRecord">
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="AssetsRecord">
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="StoresRecordDelete">
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+        <Property Name="recordId" Type="Collection(Edm.String)" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="AssignProjectStore">
+        <Property Name="projectID" Type="Edm.String"/>
+        <Property Name="recordId" Type="Collection(Edm.String)" Nullable="false"/>
+        <Property Name="status" Type="Edm.Int16"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="formId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usermanagementF4Username">
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usermanagementF4FirstName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="usermanagementF4Department">
+        <Property Name="departmentName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="usermanagementF4AdminType">
+        <Property Name="adminType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administratorF4Username">
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="StoreUserName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="UserManagementName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administratorName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="DepartmentValueHelp">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="postalcode" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="FieldUserName">
+        <Key>
+          <PropertyRef Name="name"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" Nullable="false"/>
+        <Property Name="username" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administratorF4FirstName">
+        <Property Name="name" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="administratorF4Department">
+        <Key>
+          <PropertyRef Name="departmentName"/>
+        </Key>
+        <Property Name="departmentName" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="administratorF4AdminType">
+        <Property Name="adminType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="userCounts">
+        <Key>
+          <PropertyRef Name="roles"/>
+        </Key>
+        <Property Name="roles" Type="Edm.String" Nullable="false"/>
+        <Property Name="departments" Type="Edm.String"/>
+        <Property Name="totalRoles" Type="Edm.Int32"/>
+        <Property Name="totalDepartments" Type="Edm.Int32"/>
+        <Property Name="filterType" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="AppSettings">
+        <Key>
+          <PropertyRef Name="recordId"/>
+        </Key>
+        <Property Name="settings" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String" Nullable="false"/>
+        <Property Name="message" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="notifications">
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="resetPassword">
+        <Property Name="email" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="profiling">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="collectionName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getProjectCompletion">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getGADelayedProjects">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getOverallDelayedProjects">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="profilingData">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="collectionName" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getWeldwiseQuality">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+        <Property Name="dateRange" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getlengthWiseActivity">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+        <Property Name="dateRange" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getMDPELengthWiseActivity">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+        <Property Name="dateRange" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getoverAllCustomersData">
+        <Property Name="status" Type="Edm.Int32"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectIds" Type="Edm.String"/>
+        <Property Name="dateRange" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="getOverallInventory">
+        <Property Name="deptId" Type="Edm.String"/>
+        <Property Name="projectType" Type="Edm.String"/>
+        <Property Name="StoreType" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.Int32"/>
+      </EntityType>
+      <EntityType Name="X">
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="Y">
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="WeldDelete">
+        <Key>
+          <PropertyRef Name="id"/>
+        </Key>
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String" Nullable="false"/>
+      </EntityType>
+      <EntityType Name="WeldEditLogs">
+        <Property Name="data" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="status" Type="Edm.String"/>
+        <Property Name="recordId" Type="Edm.String"/>
+      </EntityType>
+      <EntityType Name="tagRefData">
+        <Property Name="ref1lon" Type="Edm.Double"/>
+        <Property Name="ref1lat" Type="Edm.Double"/>
+        <Property Name="ref2lon" Type="Edm.Double"/>
+        <Property Name="ref2lat" Type="Edm.Double"/>
+        <Property Name="ref3lon" Type="Edm.Double"/>
+        <Property Name="ref3lat" Type="Edm.Double"/>
+        <Property Name="ref1source" Type="Edm.String"/>
+        <Property Name="ref2source" Type="Edm.String"/>
+        <Property Name="ref3source" Type="Edm.String"/>
+        <Property Name="uniquevalue" Type="Edm.String"/>
+        <Property Name="assets" Type="Edm.String"/>
+        <Property Name="equipType" Type="Edm.String"/>
+        <Property Name="projectName" Type="Edm.String"/>
+        <Property Name="formName" Type="Edm.String"/>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="success" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="viewReferences">
+        <Property Name="recordid" Type="Edm.String"/>
+        <Property Name="data" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="Member">
+        <Property Name="value" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="Assets_displayField">
+        <Property Name="label" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="Assets_locationField">
+        <Property Name="label" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+      </ComplexType>
+      <ComplexType Name="activity_displayField">
+        <Property Name="label" Type="Edm.String"/>
+        <Property Name="id" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="DocumentUpload" IsBound="false">
+        <Parameter Name="content" Type="Edm.String"/>
+        <Parameter Name="uploadedBy" Type="Edm.String"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="agp.EntityContainer/usrcnt">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="agp.usrcnt/adminType">
+        <Annotation Term="Common.Label" String="adminType"/>
+      </Annotations>
+      <Annotations Target="agp.usrcnt/activeCount">
+        <Annotation Term="Common.Label" String="activeCount"/>
+      </Annotations>
+      <Annotations Target="agp.usrcnt/inactiveCount">
+        <Annotation Term="Common.Label" String="inactiveCount"/>
+      </Annotations>
+      <Annotations Target="agp.EntityContainer/usrcntdept">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="agp.usrcntdept/deptType">
+        <Annotation Term="Common.Label" String="deptname"/>
+      </Annotations>
+      <Annotations Target="agp.usrcntdept/totalCount">
+        <Annotation Term="Common.Label" String="totalCount"/>
+      </Annotations>
+      <Annotations Target="agp.usrcntdept/usercount">
+        <Annotation Term="Common.Label" String="usercount"/>
+      </Annotations>
+      <Annotations Target="agp.EntityContainer/usrcntexpiry">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="agp.usrcntexpiry/adminType">
+        <Annotation Term="Common.Label" String="adminType"/>
+      </Annotations>
+      <Annotations Target="agp.usrcntexpiry/usercount">
+        <Annotation Term="Common.Label" String="usercount"/>
+      </Annotations>
+      <Annotations Target="agp.coordinates/id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="agp.coordinatess/id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="agp.coordinatesss/id">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="agp.EntityContainer/userCounts">
+        <Annotation Term="Capabilities.DeleteRestrictions">
+          <Record Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.InsertRestrictions">
+          <Record Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions">
+          <Record Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

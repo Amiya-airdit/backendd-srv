@@ -1,0 +1,65 @@
+{
+  "name": "Backend",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@azure/msal-node": "^2.15.0",
+    "@azure/storage-blob": "^12.25.0",
+    "@sap/cds": "^7.9.5",
+    "@sap/cds-odata-v2-adapter-proxy": "^1.9.21",
+    "@sap/xsenv": "^5.3.0",
+    "@sap/xssec": "^3.6.1",
+    "async": "^3.2.6",
+    "axios": "^1.7.7",
+    "bcrypt": "^5.1.1",
+    "brotli": "^1.3.3",
+    "bson": "^6.9.0",
+    "bson-objectid": "^2.0.4",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "firebase-admin": "^12.7.0",
+    "fs": "^0.0.1-security",
+    "gridfs-stream": "^1.1.1",
+    "jwks-rsa": "^3.1.0",
+    "moment-timezone": "^0.5.46",
+    "mongodb": "^6.10.0",
+    "mongoose": "^8.7.2",
+    "mongoose-paginate": "^5.0.3",
+    "msexcel-builder": "^0.0.2",
+    "msexcel-builder-colorfix": "^0.0.2",
+    "msexcel-builder-colorfix-custom": "^0.0.3",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.15",
+    "nodemailer-smtp-transport": "^2.7.4",
+    "odata-v4-mongodb": "^0.1.12",
+    "odata-v4-parser": "^0.1.29",
+    "passport": "^0.7.0",
+    "passport-azure-ad": "^4.3.5",
+    "patch-package": "^8.0.0",
+    "path": "^0.12.7",
+    "pdfmake": "^0.2.14",
+    "uuid": "^10.0.0",
+    "xlsx": "^0.18.5",
+    "xmlbuilder-custom": "^15.1.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1.7.4",
+    "@sap/cds-dk": "^7.9.8",
+    "@sap/eslint-plugin-cds": "^3.1.1",
+    "eslint": "^9.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+         "kind":"bearer",
+        "impl":"./srv/custom.js"
+      }
+    }
+  }
+}

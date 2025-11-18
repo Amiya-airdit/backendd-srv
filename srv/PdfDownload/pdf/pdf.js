@@ -1,0 +1,1338 @@
+var PdfPrinter = require('../node_modules/pdfmake/src/printer');
+var path = require('path');
+var fs = require('fs');
+var ObjectID = require("bson-objectid");
+var forms = require('../Forms/formsz');
+var async = require('async');
+var fielddetails = require('../Forms/models/fieldDetails');
+var widgetProperties = require('../Common/fielddetailskeys').properties;
+var widgetTypes = require('../Common/fielddetailskeys').fieldTypes;
+var Formsz = require('../Forms/models/formsz');
+var assignments = require('../tasks/models/taskAssignments');
+var tasks = require('../tasks/models/tasks');
+var projects = require('../Project/models/projectModel');
+var orgInfo = require('../models/organizationalinfo');
+var constants = require('../Common/constants');
+var exportFile = require('../shared/ExportsData/exportFiles');
+const assert = require('assert');
+const mongodb = require('mongodb');
+var Grid = require('gridfs-stream');
+var sendAutomailwithAttachment = require('../utils/utils').sendAutomailwithAttachment;
+
+var fonts = {
+    Roboto: {
+        normal: path.join(__dirname, '../', 'public', '/fonts/Roboto-Regular.ttf'),
+        bold: path.join(__dirname, '../', 'public', '/fonts/Roboto-Medium.ttf'),
+        italics: path.join(__dirname, '../', 'public', '/fonts/Roboto-Italic.ttf'),
+        bolditalics: path.join(__dirname, '../', 'public', '/fonts/Roboto-MediumItalic.ttf')
+    }
+}
+
+var orgDetails;
+getOrg_Details();
+function getOrg_Details() {
+    orgInfo.find({}, function (err, data) {
+        orgDetails = data[0];
+    })
+}
+
+var printer = new PdfPrinter(fonts);
+var pdfinfo = {
+    title: 'AG&P',
+    author: 'Akhil Gangula',
+    subject: 'Records Information',
+    keywords: 'AG&P'
+}
+
+var styles = {
+    recordTable: {
+        color: '#252525',
+        fontSize: 10
+    },
+    recordData: {
+        fontSize: 12
+    },
+    recordInfo: {
+        fontSize: 10
+    }
+}
+
+var recordInfoBreak = [
+    {
+        text: "",
+        margin: [0, 2, 0, 0],
+        border: [true, true, true, false]
+    }
+]
+var gfs;
+intiateGridfs();
+function intiateGridfs() {
+    mongodb.MongoClient.connect(constants.connectionURL, function (error, client) {
+        assert.ifError(error);
+        const db = client.db(constants.db);
+        gfs = Grid(db);
+    })
+}
+
+function generate(body, callback) {
+    getRecordsForGeneration(body, function (records) {
+        if (records.status == 500) {
+            callback({ message: "Something went wrong", status: 500 });
+        } else {
+            getFormWidgets(body,function(widgetData){
+                if (widgetData.status == 500) {
+                    callback({ message: "Something went wrong", status: 500 });
+                } else {
+                    var commonLayout = [];
+                    var recordcount = 0;
+                    getRecordsInfo(body, function (recordDetails) {
+                        if (recordDetails.status == 500) {
+                            callback({ message: "Something went wrong", status: 500 });
+                        } else {
+                            prepareFrontPage(body, recordDetails, records.length, function (startPage) {
+                                commonLayout = commonLayout.concat(startPage);
+                                prepareIndexPage(records.length,function(indexPage){
+                                    commonLayout.push({text:"",pageBreak:"before"});
+                                    commonLayout = commonLayout.concat(indexPage);
+                                    async.forEachSeries(records, function (record, nextrecord) {
+                                        var recordBody = [];
+                                        recordcount++;
+                                        var recordHeading = [
+                                            {
+                                                text: "Record " + recordcount,
+                                                margin: [15, 0, 0, 0],
+                                                color: "white",
+                                                alignment: "center",
+                                                fillColor: "#0a7abf",
+                                                border: [true, true, true, true],
+                                                id: 'Record'+recordcount,
+                                            }
+                                        ]
+                                        recordBody.push(recordHeading);
+                                        prepareRecordInfo(body, record, recordDetails, function (recordInfo) {
+                                            recordBody.push(recordInfo);                                        
+                                            prepareRecordData(widgetData, record, recordcount, function (recordData, recordTableWidgets) {
+                                                if(recordData){
+                                                    recordBody.push(recordInfoBreak);
+                                                    recordBody.push(recordData);
+                                                } else {
+                                                    recordBody.push([{text:"",border:[true,false,true,true]}]);
+                                                }
+                                                var recordTable = {
+                                                    style: "recordTable",
+                                                    table: {
+                                                        widths: '*',
+                                                        body: recordBody,
+                                                    },
+                                                    layout: {
+                                                        defaultBorder: false,
+                                                    }
+                                                }
+                                                commonLayout.push({ text: "", pageBreak: "before" });
+                                                commonLayout.push(recordTable);
+                                                if (recordTableWidgets) {
+                                                    if(recordData)
+                                                        commonLayout.push({ text: "", pageBreak: "before" });
+                                                    else 
+                                                        commonLayout.push({text:"\n"});
+                                                    commonLayout = commonLayout.concat(recordTableWidgets);
+                                                }
+                                                nextrecord();
+                                            })
+                                        })
+                                    }, function (err) {
+                                        prepareDocument(commonLayout, body, recordDetails , function (pdfStatus) {
+                                            if (pdfStatus.status == 500) {
+                                                callback({ message: "Pdf Generation Failed", status: 500 });
+                                            } else {
+                                                if(body.type == "download")
+                                                    callback({ "filename": pdfStatus.filename, "status": 200 });
+                                                else
+                                                    callback({"message": "Mail sent successfully","status": 200});
+                                            }
+                                        })
+                                    })
+                                })
+                            })
+                        }
+                    })
+                }
+            })
+        }
+    })
+}
+
+function getFormWidgets(body,callback){
+    if(body.columns == "all"){
+        forms.formfields(body.formid, function (widgetData) {
+            callback(widgetData);
+        })
+    } else {
+        var query = {
+            formId : ObjectID(body.formid),
+            $or : [
+                {
+                    id:{ $in:body.columns}
+                },
+                {
+                    isUnderHeading:{ $in:body.columns}
+                }
+            ]
+        }
+        fielddetails.find(query,function(err,widgets){
+            if(err){
+                callback({ message: "Something went wrong", status: 500 });
+            } else {
+                callback(widgets);
+            }
+        })
+    }
+}
+
+function getRecordsForGeneration(body, callback) {
+    try {
+        var collection = require("../Forms/dynamicforms/" + body.formid + ".js");
+        var query;
+        if (body.records == "All") {
+            if (body.placeOfRecord == "Tasks" || body.placeOfRecord == "Projects") {
+                query = {
+                    workAssignmentId:ObjectID(body.assignmentId)
+                }
+                if(body.status == "all"){
+                    query["$or"] = [{status:1},{status:3}]
+                } else {
+                    query.status = body.status
+                }
+            } else if (body.placeOfRecord == "Forms") {
+                query = {
+                    submittedTime: {
+                        $gte: new Date(body.fromdate).toISOString(),
+                        $lte: new Date(new Date(body.todate).setDate(new Date(body.todate).getDate() + 1)).toISOString()
+                    },
+                    status: 1
+                }
+                if (body.user[0] != null) {
+                    query["submittedBy"] = { $in: body.user };
+                }
+            }
+        }
+        else {
+            var recordIds = body.records.map(function (a) { return ObjectID(a) });
+            query = { _id: { $in: recordIds } }
+        }
+        collection.find(query, function (err, records) {
+            if (err) {
+                callback({ message: "Something went wrong", status: 500 });
+            } else {
+                callback(records);
+            }
+        })
+    } catch (e) {
+        callback({ message: "Something went wrong", status: 500 });
+    }
+}
+
+function prepareFrontPage(body, recordDetails, recordsCount, callback) {
+    var startPage = []
+    var image = {
+        image: orgDetails.staticPages[0].FieldonLogo,
+        width: 250,
+        heigth: 20,
+        margin: [120, 100, 0, 0]
+    }
+    startPage.push(image);
+    if (body.placeOfRecord == "Forms") {
+        var formName = {
+            text: recordDetails.formName,
+            fontSize: 40,
+            bold: true,
+            alignment: "center",
+            color: "black"
+        }
+        startPage.push(formName);
+        if (body.records == "All") {
+            var sDate = new Date(body.fromdate)
+            var startDate = sDate.getDate() + "-" + (sDate.getMonth() + 1) + "-" + sDate.getFullYear();
+            var eDate = new Date(body.todate);
+            var endDate = eDate.getDate() + "-" + (eDate.getMonth() + 1) + "-" + eDate.getFullYear();
+            var recordsData = {
+                table: {
+                    widths: [200, "*", 300],
+                    body: [
+                        [
+                            {
+                                text: "No of Records : " + recordsCount,
+                                fontSize: 18,
+                                alignment: "left"
+                            },
+                            {},
+                            {
+                                text: "Date : " + startDate + " to " + endDate,
+                                fontSize: 18,
+                                alignment: "right"
+                            }
+                        ]
+                    ]
+                },
+                layout: {
+                    defaultBorder: false,
+                },
+                margin: [0, 100, 0, 0]
+            }
+            startPage.push(recordsData);
+            callback(startPage);
+        } else {
+            var recordsData = {
+                table: {
+                    widths: [200, "*", 200],
+                    body: [
+                        [
+                            {
+                                text: "No of Records : " + recordsCount,
+                                fontSize: 18,
+                                alignment: "left"
+                            },
+                            {},
+                            {}
+                        ]
+                    ]
+                },
+                layout: {
+                    defaultBorder: false,
+                },
+                margin: [0, 100, 0, 0]
+            }
+            startPage.push(recordsData);
+            callback(startPage);
+        }
+    } else if (body.placeOfRecord == "Tasks" || body.placeOfRecord == "Projects") {
+        var recordsData = {
+            table: {
+                widths: [200, "*", 200],
+                body: [
+                    [
+                        {
+                            text: "No of Records : " + recordsCount,
+                            fontSize: 18,
+                            alignment: "left"
+                        },
+                        {},
+                        {}
+                    ]
+                ]
+            },
+            layout: {
+                defaultBorder: false,
+            },
+            margin: [0, 100, 0, 0]
+        }
+        if (recordDetails.projectName) {
+            var ProjectName = {
+                text: recordDetails.projectName,
+                fontSize: 40,
+                bold: true,
+                alignment: "center",
+                color: "#000000"
+            };
+            startPage.push(ProjectName);
+            var TaskName = {
+                text: recordDetails.taskName,
+                fontSize: 30,
+                bold: true,
+                alignment: "center",
+                margin: [0, 10, 0, 0],
+                color: "#1f1e1e"
+            }
+            startPage.push(TaskName);
+            var AssignmentName = {
+                text: body.assignmentName,
+                fontSize: 25,
+                bold: true,
+                alignment: "center",
+                margin: [0, 10, 0, 0],
+                color: "#424040"
+            }
+            startPage.push(AssignmentName);
+            startPage.push(recordsData);
+            callback(startPage);
+        } else {
+            var TaskName = {
+                text: recordDetails.taskName,
+                fontSize: 40,
+                bold: true,
+                alignment: "center",
+                color: "#000000"
+            };
+            startPage.push(TaskName);
+            var AssignmentName = {
+                text: body.assignmentName,
+                fontSize: 30,
+                bold: true,
+                alignment: "center",
+                margin: [0, 10, 0, 0],
+                color: "#1f1e1e"
+            }
+            startPage.push(AssignmentName);
+            startPage.push(recordsData);
+            callback(startPage);
+        }
+    }
+}
+
+function prepareIndexPage(recordsCount,callback){
+    var indexBody = [];
+    for(i=1;i<=recordsCount;i++){
+        indexBody.push([{text:i,fontSize:14},{text:"Record "+i,fontSize:14},{pageReference:"Record"+i,fontSize:14}])
+    }
+    var indexPage = [        
+        {
+            margin: [20, 0, 25, 10],
+            text: 'Index',
+            bold: true,
+            fontSize: 20
+        },
+        {
+            canvas: [{
+                type: 'line',
+                x1: 20,
+                y1: 5,
+                x2: 490,
+                y2: 5,
+                lineWidth: 1,
+                "lineColor": "#000000"
+            }]
+        },
+        {
+            canvas: [{
+                type: 'line',
+                x1: 30,
+                y1: 5,
+                x2: 480,
+                y2: 5,
+                lineWidth: 1,
+                "lineColor": "#BDBDBD"
+            }]
+        },
+        {
+            table:{
+                widths:[40,350,40],
+                body:indexBody
+            },
+            layout:{
+                defaultBorder:false
+            },
+            margin:[45,15,0,0]
+        }
+    ]
+    callback(indexPage);
+}
+
+function prepareRecordInfo(body, record, recordDetails, callback) {
+    var submittedTime = "";
+    if(record._doc.submittedTime) {
+        var date = new Date(record._doc.submittedTime);
+        var submittedTime = date.getDate() + "-" + (date.getMonth() + 1) + "-" + date.getFullYear();
+    }
+    var recordInfo = [
+        {
+            columns: [
+                {
+                    style: "recordInfo",
+                    table: {
+                        alignment: "left",
+                        widths: [100, 5, 290],
+                        body: [
+                            [
+                                {
+                                    text: "Submitted By",
+                                    bold: true
+                                },
+                                ":",
+                                {
+                                    text: record._doc.submittedBy?record._doc.submittedBy:"N/A",
+                                }
+                            ],
+                            [
+                                {
+                                    text: "Submitted on",
+                                    bold: true
+                                },
+                                ":",
+                                {
+                                    text: submittedTime?submittedTime:"N/A"
+                                }
+                            ]
+                        ]
+
+                    },
+                    layout: {
+                        defaultBorder: false,
+                    },
+                    width: 400
+                },
+                {
+                    text: "",
+                    width: 20
+                },
+                {
+                    image: orgDetails.staticPages[0].FieldonLogo,
+                    width: 50,
+                    heigth: 90,
+                    margin: [30, 5, 0, 0]
+                }
+            ],
+            border: [true, false, true, false]
+        }
+    ]
+    callback(recordInfo);
+}
+
+function getRecordsInfo(body, callback) {
+    if (body.placeOfRecord == "Forms") {
+        callback({ "formName": body.formName });
+    } else if (body.placeOfRecord == "Tasks" || body.placeOfRecord == "Projects") {
+        tasks.findById(ObjectID(body.taskid), { name: 1, projectID: 1, _id: 0 }, function (err, taskData) {
+            if (err) {
+                callback({ message: "Something went wrong", status: 500 });
+            } else if (taskData.projectID == null) {
+                callback({ "taskName": taskData.name, "projectName": null })
+            } else {
+                projects.findById(ObjectID(taskData.projectID), { name: 1, _id: 0 }, function (err, projectData) {
+                    if (err) {
+                        callback({ message: "Something went wrong", status: 500 });
+                    } else {
+                        callback({ "taskName": taskData.name, "projectName": projectData.name });
+                    }
+                })
+            }
+        })
+    }
+}
+
+function prepareRecordData(formWidgets, record, recordcount, callback) {
+    var recordDataBody = [];
+    var HeaderLabel;
+    var HeaderTable;
+    var HeaderBody;
+    var HeaderIds = [];
+    var HeaderFields = {};
+    var tableWidgetIds = [];
+    var widgetSeperation = [
+        {
+            text: "",
+            colSpan: 5,
+            margin: [0, 2, 0, 0]
+        },
+        {},
+        {},
+        {},
+        {}
+    ];
+    var leftWidgetLayout;
+    var rigthWidgetLayout;
+    var widgetcount = 0;
+    async.forEachSeries(formWidgets, function (widget, nextwidget) {
+        if (widget[widgetProperties.underHeading]) {
+            if (!HeaderFields[widget[widgetProperties.underHeading]]) {
+                HeaderFields[widget[widgetProperties.underHeading]] = [];
+            }
+            HeaderFields[widget[widgetProperties.underHeading]].push(widget);
+            nextwidget();
+        } else {
+            switch (widget[widgetProperties.type]) {
+                case widgetTypes.textbox: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.textarea: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.number: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.camera: {
+                    widgetcount++;
+                    imageLayout(widget, record, function (widgetLayout) {
+                        if (widgetcount % 2 == 0) {
+                            rigthWidgetLayout = widgetLayout
+                            recordDataBody.push(widgetSeperation);
+                            recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = widgetLayout;
+                        }
+                        nextwidget();
+                    })
+                    break;
+                }
+                case widgetTypes.video: {
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.signature: {
+                    widgetcount++;
+                    imageLayout(widget, record, function (widgetLayout) {
+                        if (widgetcount % 2 == 0) {
+                            rigthWidgetLayout = widgetLayout;
+                            recordDataBody.push(widgetSeperation);
+                            recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = widgetLayout;
+                        }
+                        nextwidget();
+                    })
+                    break;
+                }
+                case widgetTypes.rating: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = ratingLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = ratingLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.checkbox: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        row = leftWidgetLayout.concat([{}], rigthWidgetLayout);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.radio: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.select: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        row = leftWidgetLayout.concat([{}], rigthWidgetLayout);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.map: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.calendar: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = dateLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = dateLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.calculation: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.barcode: {
+                    widgetcount++;
+                    if (widgetcount % 2 == 0) {
+                        rigthWidgetLayout = normalFieldLayout(widget, record);
+                        recordDataBody.push(widgetSeperation);
+                        recordDataBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                    } else {
+                        leftWidgetLayout = normalFieldLayout(widget, record);
+                    }
+                    nextwidget();
+                    break;
+                }
+                case widgetTypes.header: {
+                    if (!HeaderFields[widget[widgetProperties.id]]) {
+                        HeaderFields[widget[widgetProperties.id]] = [];
+                    }
+                    if (widget[widgetProperties.isTable]) {
+                            tableWidgetIds.push(widget[widgetProperties.id]);
+                        nextwidget();
+                    } else {
+                        HeaderIds.push(widget)
+                        nextwidget();
+                    }
+                    break;
+                }
+                case widgetTypes.headerbreak: {
+                    nextwidget();
+                    break;
+                }
+                default: {
+                    nextwidget();
+                    break;
+                }
+            }
+        }
+    }, function (err) {
+        if (widgetcount % 2 == 1) {
+            recordDataBody.push(widgetSeperation);
+            recordDataBody.push(leftWidgetLayout.concat([{}], [{}, {}]));
+        }
+        recordDataBody.push(widgetSeperation);
+        async.forEachSeries(HeaderIds, function (header, nextheader) {
+            HeaderBody = [];
+            HeaderLabel = prepareHeaderLabel(header);
+            headerwidgetcount = 0;
+            async.forEachSeries(HeaderFields[header[widgetProperties.id]], function (field, nextfield) {
+                switch (field[widgetProperties.type]) {
+                    case widgetTypes.textbox: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.textarea: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.number: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.camera: {
+                        headerwidgetcount++;
+                        imageLayout(field, record, function (widgetLayout) {
+                            if (headerwidgetcount % 2 == 0) {
+                                rigthWidgetLayout = widgetLayout;
+                                HeaderBody.push(widgetSeperation);
+                                HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                            } else {
+                                leftWidgetLayout = widgetLayout;
+                            }
+                            nextfield();
+                        });
+                        break;
+                    }
+                    case widgetTypes.signature: {
+                        headerwidgetcount++;
+                        imageLayout(field, record, function (widgetLayout) {
+                            if (headerwidgetcount % 2 == 0) {
+                                rigthWidgetLayout = widgetLayout;
+                                HeaderBody.push(widgetSeperation);
+                                HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                            } else {
+                                leftWidgetLayout = widgetLayout;
+                            }
+                            nextfield();
+                        })
+                        break;
+                    }
+                    case widgetTypes.video: {
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.rating: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = ratingLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = ratingLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.checkbox: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.radio: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.select: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.map: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.calendar: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = dateLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = dateLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.calculation: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    case widgetTypes.barcode: {
+                        headerwidgetcount++;
+                        if (headerwidgetcount % 2 == 0) {
+                            rigthWidgetLayout = normalFieldLayout(field, record);
+                            HeaderBody.push(widgetSeperation);
+                            HeaderBody.push(leftWidgetLayout.concat([{}], rigthWidgetLayout));
+                        } else {
+                            leftWidgetLayout = normalFieldLayout(field, record);
+                        }
+                        nextfield();
+                        break;
+                    }
+                    default: {
+                        nextfield();
+                        break;
+                    }
+                }
+            }, function (err) {
+                if (headerwidgetcount % 2 == 1) {
+                    HeaderBody.push(widgetSeperation);
+                    HeaderBody.push(leftWidgetLayout.concat([{}], [{}, {}]));
+                }
+                HeaderBody.push(widgetSeperation);
+                HeaderTable = prepareHeaderTable(HeaderLabel, HeaderBody);
+                recordDataBody.push(HeaderTable);
+                nextheader();
+            })
+        }, function (err) {
+            recordDataBody.push(widgetSeperation);
+            var recordTable = {
+                style: "recordTable",
+                table: {
+                    widths: [100, 120, 15, 100, 120],
+                    body: recordDataBody,
+
+                },
+                layout: {
+                    defaultBorder: false
+                },
+                border: [true, false, true, true]
+            }
+            var tableWidgetsData = [];
+            if (tableWidgetIds.length) {
+                async.forEachSeries(tableWidgetIds, function (tablewidget, nexttablewidget) {
+                    const tableFields = HeaderFields[tablewidget];
+                    HeaderFields[tablewidget] = {};
+                    HeaderFields[tablewidget].fields = tableFields;
+                    HeaderFields[tablewidget].values = [];
+                    getTableWidgetValues(record._doc[tablewidget], HeaderFields[tablewidget].fields, function (tablevalues,TableFields) {
+                        HeaderFields[tablewidget].fields = TableFields
+                        HeaderFields[tablewidget].values = tablevalues;
+                        nexttablewidget();
+                    })
+                }, function (err) {
+                    var tableWidgetBody = [];
+                    var tablecount = 0;
+                    async.forEachSeries(tableWidgetIds, function (tablewidgetId, nexttablewidget) {
+                        tablecount++;
+                        var body = [];
+                        var tablerow = [];
+                        if(HeaderFields[tablewidgetId].values.length) {
+                            async.forEachSeries(HeaderFields[tablewidgetId].fields, function (tablewidgetfield, nextfield) {
+                                tablerow.push({ text: tablewidgetfield[widgetProperties.lableName], fillColor: "#1599ea",alignment:"center", color:"white"})
+                                nextfield();
+                            }, function (err) {
+                                body.push(tablerow);
+                                async.forEachSeries(HeaderFields[tablewidgetId].values, function (valuearray, nextarray) {
+                                    tablerow = [];
+                                    async.forEachSeries(valuearray, function (value, nextvalue) {
+                                        tablerow.push({ text: value ,alignment:"center"});
+                                        nextvalue();
+                                    }, function (err) {
+                                        body.push(tablerow);
+                                        nextarray();
+                                    })
+                                }, function (err) {
+                                    var table = {
+                                        table: {
+                                            widths: "*",
+                                            body: body
+                                        },
+                                        margin: [5, 5, 5, 5],
+                                        border: [true, false, true, true]
+                                    }
+                                    var tableWithHeading = {
+                                        style: "recordTable",
+                                        table: {
+                                            widths: "*",
+                                            body: [
+                                                [
+                                                    {
+                                                        text: formWidgets[formWidgets.findIndex(x=>x[widgetProperties.id]==tablewidgetId)][widgetProperties.lableName],
+                                                        fillColor: "#0a7abf",
+                                                        color: "white",
+                                                        alignment: "center",
+                                                        border: [true, true, true, true]
+                                                    }
+                                                ], 
+                                                [table]
+                                            ]
+                                        },
+                                        layout: {
+                                            defaultBorder: false
+                                        }
+                                    }
+                                    tableWidgetsData.push({text:"\n"});
+                                    tableWidgetsData.push(tableWithHeading);
+                                    tableWidgetBody.push(table);
+                                    nexttablewidget();
+                                })
+                            })
+                        } else {
+                            var tableWithHeading = {
+                                style: "recordTable",
+                                table: {
+                                    widths: "*",
+                                    body: [
+                                        [
+                                            {
+                                                text: formWidgets[formWidgets.findIndex(x=>x[widgetProperties.id]==tablewidgetId)][widgetProperties.lableName],
+                                                fillColor: "#0a7abf",
+                                                color: "white",
+                                                alignment: "center",
+                                                border: [true, true, true, true]
+                                            }
+                                        ], 
+                                        [
+                                            {
+                                                text:"No Data Found",
+                                                border:[true,true,true,true],
+                                                alignment:"center",
+                                                color:"#6d6969",
+                                                margin:[0,5,0,5]
+                                            }
+                                        ]
+                                    ]
+                                },
+                                layout: {
+                                    defaultBorder: false
+                                }
+                            }
+                            tableWidgetsData.push({text:"\n"});
+                            tableWidgetsData.push(tableWithHeading);
+                            nexttablewidget();
+                        }
+                    }, function (err) {
+                        if(widgetcount==0 && HeaderIds.length==0){
+                            callback(undefined,tableWidgetsData);
+                        } else {
+                            callback([recordTable], tableWidgetsData);
+                        }
+                    })
+                })
+            } else {
+                callback([recordTable]);
+            }
+        })
+    })
+}
+
+function normalFieldLayout(widget, record) {
+    return [
+        {
+            text: widget[widgetProperties.lableName],
+            color: "#000000",
+            bold: true
+        },
+        {
+            text: record._doc[widget[widgetProperties.id]],
+            fillColor: "#e0dfdf",
+            fontSize: 10
+        }
+    ]
+}
+
+function getImageFromGridfs(recordId, fieldId, callback) {
+    gfs.findOne({
+        "metadata.recordId": ObjectID(recordId),
+        "metadata.fieldId": fieldId,
+    }, function (err, file) {
+        if (err) {
+            callback(orgDetails.staticPages[0].nopreview);
+        } else if (!file) {
+            callback(orgDetails.staticPages[0].nopreview);
+        } else {
+            var bufs = [];
+            var readStream = gfs.createReadStream({ _id: file._id });
+            readStream.on('open', function () {
+                console.log('Starting download...');
+            });
+            readStream.on('data', function (chunk) {
+                bufs.push(chunk);
+                console.log('Loading...');
+            });
+            readStream.on('end', function () {
+                console.log('ready to play');
+                const fbuf = Buffer.concat(bufs);
+                const base64 = "data:image/jpeg;base64," + fbuf.toString('base64');
+                callback(base64)
+            });
+            readStream.on('error', function (err) {
+                console.log('There was an error with the download' + err);
+                callback(orgDetails.staticPages[0].nopreview);
+            });
+        }
+    })
+}
+
+function imageLayout(widget, record, callback) {
+    getImageFromGridfs(record._doc.recordId, widget[widgetProperties.id], function (imagedata) {
+        callback([
+            {
+                text: widget[widgetProperties.lableName],
+                color: "#000000",
+                bold: true
+            },
+            {
+                image: imagedata,
+                width: 100,
+                height: 100,
+                fillColor: "#e0dfdf"
+            }
+        ])
+    })
+}
+
+function dateLayout(widget, record) {
+    var date;
+    if(record._doc[widget[widgetProperties.id]]){
+        date = new Date(record._doc[widget[widgetProperties.id]]);
+        date = date.getDate() + "-" + (date.getMonth() + 1) + "-" + date.getFullYear();
+    }
+    return [
+        {
+            text: widget[widgetProperties.lableName],
+            color: "#000000",
+            bold: true
+        },
+        {
+            text: date,
+            fillColor: "#e0dfdf",
+            fontSize: 10
+        }
+    ]
+}
+
+function ratingLayout(widget, record) {
+    return [
+        {
+            text: widget[widgetProperties.lableName],
+            color: "#000000",
+            bold: true
+        },
+        {
+            text: record._doc[widget[widgetProperties.id]]?record._doc[widget[widgetProperties.id]]+"/"+widget._doc[widgetProperties.maximum]:"",
+            fillColor: "#e0dfdf",
+            fontSize: 10
+        }
+    ]
+}
+
+function prepareHeaderLabel(widget) {
+    return [
+        {
+            text: widget[widgetProperties.lableName],
+            color: "white",
+            border: [true, true, true, true],
+            fillColor: "#1599ea",
+            margin: [10, 0, 0, 0]
+        }
+    ]
+}
+
+function prepareHeaderTable(HeaderLabel, HeaderBody) {
+    return [
+        {
+            colSpan: 5,
+            style: "recordTable",
+            table: {
+                widths: "*",
+                body: [
+                    HeaderLabel,
+                    [
+                        {
+                            style: "recordTable",
+                            table: {
+                                widths: [100, 110, 10, 100, 110],
+                                body: HeaderBody
+                            },
+                            layout: { defaultBorder: false },
+                            border: [true, false, true, true]
+                        }
+                    ]
+                ]
+            },
+            layout: { defaultBorder: false },
+            margin: [0, 0, 0, 0]
+        },
+        {},
+        {},
+        {},
+        {}
+    ]
+}
+
+function getTableWidgetValues(record, fields, callback) {
+    var tableFields = fields.filter(function(field){
+        return (field[widgetProperties.type]!=widgetTypes.camera && field[widgetProperties.type]!=widgetTypes.video && field[widgetProperties.type]!=widgetTypes.signature);
+    })
+    tableFields.splice(6);
+    var valuesArray = [];
+    async.forEachSeries(record,function(rec,nextrec){
+        var valuerow = [];
+        var noValuesinRecord = tableFields.every(function(val){return rec[val[widgetProperties.id]]=="";});
+        if(noValuesinRecord){
+            nextrec();
+        } else {
+            async.forEachSeries(tableFields, function (field, nextfield) {
+                if(field[widgetProperties.type] == widgetTypes.rating) {
+                    var value = rec[field[widgetProperties.id]]?rec[field[widgetProperties.id]]+"/"+field._doc[widgetProperties.maximum]:"";
+                    valuerow.push(value);
+                } else {
+                    valuerow.push(rec[field[widgetProperties.id]]);
+                }
+                nextfield();
+            }, function (err) {
+                valuesArray.push(valuerow);
+                nextrec();
+            })
+        }
+    },function(err){
+        callback(valuesArray,tableFields);
+    })
+}
+
+function prepareDocument(pdfData, body,recordDetails, callback) {
+    var fileName;
+    var output_Filepath = "";
+    if (body.placeOfRecord == "Forms") {
+        fileName = (body.formName + Date.now()) + '.pdf'
+    } else if (body.placeOfRecord == "Tasks" || body.placeOfRecord == "Projects") {
+        fileName = (body.assignmentName + Date.now()) + '.pdf'
+    }
+    var finalLayout = {
+        pageMargins: [40, 50, 40, 50],
+        info: pdfinfo,
+        content: pdfData,
+        styles: styles,
+        footer:function(currentPage,totalPages){
+            return [
+                {
+                    table:{
+                        widths:[20,"*",21,30],
+                        body:[
+                            [
+                                {},
+                                {
+                                    text:"",
+                                    border:[false,true,false,false]
+                                },
+                                {
+                                    text:currentPage,
+                                    fillColor:"#0a7abf",
+                                    alignment:"center",
+                                    color:"white",
+                                    border:[false,true,false,false]
+                                },
+                                {}
+                            ]
+                        ]
+                    },
+                    layout:{
+                        defaultBorder:false
+                    }
+                }
+            ]
+        }
+    };
+    var pdfDoc = printer.createPdfKitDocument(finalLayout);
+    output_Filepath = constants.FILE_DOWNLOADS_LOCATION + fileName;
+    pdfDoc.pipe(
+        fs.createWriteStream(constants.FILE_DOWNLOADS_LOCATION + fileName).on("error", (err) => {
+            callback({ message: "error in creating pdf", status: 500 });
+        })
+    );
+
+    pdfDoc.on('end', () => {
+        if(body.type == "download") {
+            var stat = fs.statSync(constants.FILE_DOWNLOADS_LOCATION + fileName);
+            var filesize = stat.size / 1024 / 1024;
+
+            var myObj = {
+                fileName: fileName,
+                size: filesize,
+                userId: body.username,
+                type: "pdf",
+                formName: body.formName,
+                placeOfRecord: body.placeOfRecord,
+                fromDate: body.fromdate,
+                toDate: body.todate,
+                users: body.user,
+                userType: body.userType
+            };
+            if(recordDetails.taskName) {
+                myObj.taskName = recordDetails.taskName;
+            }
+            if(body.placeOfRecord == "Forms") {
+                myObj.typeOfRecord = "Submitted";
+            } else {
+                myObj.typeOfRecord = body.status == 0?"Pending":"Submitted";
+            }
+            exportFile.create(myObj, function (err) {
+                if (err) {
+                    callback({ "message": "Pdf generation Failed", "status": 500 })
+                } else {
+                    callback({ "filename": fileName, "status": 200 });
+                }
+            })
+        } else {
+            sendAutomailwithAttachment(body.sendTo, "Dear User, Please find requested records in the attachement. ", "Formsz Records", "" + output_Filepath + "", body.sendCC, function(callbackResponse) {
+                if (callbackResponse == true) {
+                    callback({
+                        "message": "Mail sent successfully",
+                        "status": 200
+                    });
+        
+                } else {
+                    callback({
+                        "message": "Failed to send mail",
+                        "status": 500
+                    });
+        
+                }
+            });
+        }
+    });
+
+    pdfDoc.end();
+}
+
+module.exports = {
+    generate: generate
+}
